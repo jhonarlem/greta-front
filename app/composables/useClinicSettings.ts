@@ -1,5 +1,4 @@
 import type { ClinicSettings } from '~/types/api'
-import { titleCase } from '~/utils/format'
 
 export function useClinicSettings() {
   const api = useApi()
@@ -9,7 +8,7 @@ export function useClinicSettings() {
 
   const businessName = computed(() => settings.value?.business_name || settings.value?.trade_name || '')
 
-  const displayName = computed(() => businessName.value ? titleCase(businessName.value) : 'Clínica veterinaria')
+  const displayName = computed(() => businessName.value || 'Clínica veterinaria')
 
   async function load(force = false) {
     if (!force && (loaded.value || pending.value)) return settings.value

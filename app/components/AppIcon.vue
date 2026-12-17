@@ -1,16 +1,11 @@
 <template>
   <span
-    class="relative inline-flex shrink-0 items-center justify-center overflow-hidden text-white shadow-sm"
-    :style="{
-      borderRadius: 'var(--ui-radius)',
-      background: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 52%, #1d4ed8 100%)'
-    }"
+    class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[33%] bg-primary text-white"
     aria-hidden="true"
   >
-    <span class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(255,255,255,0.32),transparent_58%)]" />
     <svg
       viewBox="0 0 64 64"
-      class="relative size-full"
+      class="size-full"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
     >

@@ -55,7 +55,7 @@ async function saveSpecialty() {
   <div class="space-y-5">
     <PageHeader
       title="Mi perfil"
-      description="Tu cuenta y, si eres veterinario, tu perfil profesional."
+      description="Consulta los datos de tu cuenta y tu perfil profesional."
     />
 
     <div class="grid gap-5 lg:grid-cols-3">
@@ -69,7 +69,7 @@ async function saveSpecialty() {
           />
           <div class="min-w-0">
             <h2 class="text-xl font-bold text-highlighted">
-              {{ titleCase(auth.user?.name) }}
+              {{ auth.user?.name }}
             </h2>
             <p class="text-sm text-muted">
               {{ auth.user?.email }}
@@ -122,7 +122,7 @@ async function saveSpecialty() {
           label="Cerrar sesión"
           icon="i-lucide-log-out"
           color="error"
-          variant="soft"
+          variant="subtle"
           block
           class="mt-4"
           @click="auth.logout()"
@@ -141,7 +141,7 @@ async function saveSpecialty() {
             label="Editar especialidad"
             icon="i-lucide-pencil"
             color="neutral"
-            variant="soft"
+            variant="subtle"
             size="sm"
             @click="startEdit"
           />
@@ -179,13 +179,16 @@ async function saveSpecialty() {
             <div class="flex gap-2">
               <UButton
                 label="Guardar"
+                color="primary"
+                icon="i-lucide-save"
                 :loading="saving"
                 @click="saveSpecialty"
               />
               <UButton
                 label="Cancelar"
                 color="neutral"
-                variant="ghost"
+                icon="i-lucide-x"
+                variant="subtle"
                 @click="editing = false"
               />
             </div>

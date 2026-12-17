@@ -31,12 +31,6 @@ function goHome() {
           icon="i-lucide-house"
           @click="goHome"
         />
-        <UButton
-          label="Iniciar sesión"
-          color="neutral"
-          variant="soft"
-          to="/login"
-        />
       </div>
     </div>
   </UApp>

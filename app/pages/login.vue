@@ -15,7 +15,6 @@ const apiError = useApiError()
 const email = ref('')
 const password = ref('')
 const error = ref('')
-const showPassword = ref(false)
 
 async function submit() {
   if (auth.loading) return
@@ -75,29 +74,12 @@ async function submit() {
         label="Contraseña"
         name="password"
       >
-        <UInput
+        <PasswordInput
           v-model="password"
-          :type="showPassword ? 'text' : 'password'"
-          icon="i-lucide-lock"
           autocomplete="off"
           size="lg"
-          class="w-full"
           required
-        >
-          <template #trailing>
-            <UButton
-              type="button"
-              color="neutral"
-              variant="link"
-              size="xs"
-              :icon="showPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-              :aria-label="
-                showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
-              "
-              @click="showPassword = !showPassword"
-            />
-          </template>
-        </UInput>
+        />
       </UFormField>
 
       <UAlert

@@ -121,7 +121,7 @@ const pageTitle = computed(() => {
               v-if="!collapsed"
               class="flex min-w-0 flex-col items-start text-left"
             >
-              <span class="truncate text-sm font-semibold text-highlighted">{{ titleCase(auth.user?.name) }}</span>
+              <span class="truncate text-sm font-semibold text-highlighted">{{ auth.user?.name }}</span>
               <span class="truncate text-xs text-muted">{{ roleLabel(auth.user?.role) }}</span>
             </span>
             <UIcon
