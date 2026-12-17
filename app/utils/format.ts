@@ -88,16 +88,18 @@ export function formatQuantity(value: string | number | null | undefined): strin
   return formatDecimal(number, 2)
 }
 
+function dateInputFromParts(parts: DateParts): string {
+  return `${parts.year}-${pad(parts.month + 1)}-${pad(parts.day)}`
+}
+
 export function todayInput(): string {
   const parts = bogotaParts(new Date().toISOString())
-  if (!parts) return ''
-  return `${parts.year}-${pad(parts.month + 1)}-${pad(parts.day)}`
+  return parts ? dateInputFromParts(parts) : ''
 }
 
 export function toDateInput(value: string | null | undefined): string {
   const parts = bogotaParts(value)
-  if (!parts) return ''
-  return `${parts.year}-${pad(parts.month + 1)}-${pad(parts.day)}`
+  return parts ? dateInputFromParts(parts) : ''
 }
 
 export function toDateTimeInput(value: string | null | undefined): string {
