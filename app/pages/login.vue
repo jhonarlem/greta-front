@@ -10,7 +10,6 @@ useHead({
 
 const auth = useAuthStore()
 const route = useRoute()
-const toast = useToast()
 const apiError = useApiError()
 
 const email = ref('')
@@ -19,22 +18,17 @@ const error = ref('')
 const showPassword = ref(false)
 
 async function submit() {
+  if (auth.loading) return
   error.value = ''
   try {
     await auth.login(email.value.trim(), password.value)
-    toast.add({
-      title: 'Bienvenido a Greta',
-      description: `Hola, ${titleCase(auth.user?.name) || 'de nuevo'}.`,
-      color: 'success',
-      icon: 'i-lucide-circle-check'
-    })
     const rawRedirect
       = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
     const redirect
       = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
         ? rawRedirect
         : '/'
-    await navigateTo(redirect)
+    await navigateTo(redirect, { replace: true })
   } catch (err) {
     error.value = apiError.message(
       err,
@@ -53,7 +47,7 @@ async function submit() {
       <h1
         class="mt-6 text-center text-xl font-bold tracking-tight text-highlighted"
       >
-        Inicia sesión
+        Iniciar sesión
       </h1>
     </div>
 

@@ -200,18 +200,7 @@ export const saleStatusLabel = (value: SaleStatus | null | undefined) => {
   return value === 'pagado' ? 'Pagada' : 'Anulada'
 }
 
-export function electronicStatusLabel(value: ElectronicStatus | null | undefined): string {
-  switch (value) {
-    case 'no_aplica': return 'No aplica'
-    case 'no_enviada': return 'Sin enviar'
-    case 'pendiente': return 'Pendiente'
-    case 'enviada': return 'Enviada'
-    case 'aceptada': return 'Aceptada'
-    case 'rechazada': return 'Rechazada'
-    case 'anulada': return 'Anulada'
-    default: return '—'
-  }
-}
+export const electronicStatusLabel = (value: ElectronicStatus | null | undefined) => labelOf(electronicStatusOptions, value)
 
 export function electronicStatusColor(value: ElectronicStatus | null | undefined): Color {
   switch (value) {

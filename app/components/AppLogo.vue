@@ -18,7 +18,7 @@ withDefaults(defineProps<{
       v-if="!collapsed"
       class="flex min-w-0 flex-col items-start text-left leading-none"
     >
-      <span class="truncate text-lg font-extrabold tracking-tight text-highlighted">Greta</span>
+      <span class="truncate text-lg font-extrabold tracking-tight text-highlighted">GRETA</span>
       <span class="mt-1 truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">{{ subtitle || 'Clínica veterinaria' }}</span>
     </span>
   </NuxtLink>
