@@ -171,7 +171,7 @@ export const speciesIcon: Record<Species, string> = {
 }
 
 export function roleColor(value: Role | null | undefined): Color {
-  return value === 'admin' ? 'primary' : value === 'veterinario' ? 'info' : 'neutral'
+  return value === 'admin' ? 'primary' : value === 'veterinario' ? 'info' : 'success'
 }
 
 export function petStatusColor(value: PetStatus | null | undefined): Color {

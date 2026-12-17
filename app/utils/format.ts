@@ -126,13 +126,6 @@ export function ageLabel(birthDate: string | null | undefined): string {
   return `${years} ${years === 1 ? 'año' : 'años'} ${rest} ${rest === 1 ? 'mes' : 'meses'}`
 }
 
-export function titleCase(value: string | null | undefined): string {
-  if (!value) return ''
-  return value
-    .toLowerCase()
-    .replace(/(^|[\s\-/])(\p{L})/gu, (_, separator: string, letter: string) => separator + letter.toUpperCase())
-}
-
 export function initials(name: string | null | undefined): string {
   if (!name) return '?'
   return name

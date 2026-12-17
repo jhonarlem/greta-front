@@ -36,7 +36,7 @@ const greeting = computed(() => {
 
 const firstName = computed(() => {
   const name = auth.user?.name?.trim().split(/\s+/)[0] ?? ''
-  return titleCase(name) || 'de nuevo'
+  return name || 'de nuevo'
 })
 
 const { data, pending, refresh } = await useAsyncData('dashboard-home', async () => {
