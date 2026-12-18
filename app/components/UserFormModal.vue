@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Role, User } from '~/types/api'
+import { MIN_PASSWORD_LENGTH } from '~/utils/validation'
 
 const props = defineProps<{
   user: User | null
@@ -51,7 +52,7 @@ async function save() {
     formError.value = 'El nombre y el correo son obligatorios.'
     return
   }
-  if (!props.user && form.password.length < 8) {
+  if (!props.user && form.password.length < MIN_PASSWORD_LENGTH) {
     formError.value = 'La contraseña debe tener al menos 8 caracteres.'
     return
   }
@@ -93,6 +94,7 @@ async function save() {
 <template>
   <UModal
     v-model:open="open"
+    :dismissible="false"
     :title="user ? 'Editar usuario' : 'Nuevo usuario'"
     :description="user ? 'Actualiza los datos y permisos del usuario.' : 'Crea una cuenta de acceso al sistema.'"
     :ui="{ footer: 'justify-end' }"

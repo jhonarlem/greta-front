@@ -142,6 +142,12 @@ export const fiscalResponsibilityOptions: SelectOption<FiscalResponsibilityCode>
   { label: 'R-99-PN · No responsable', value: 'R-99-PN' }
 ]
 
+// Codigos de tributos cliente de Factus (tabla de referencia de tributos)
+export const tributeOptions: SelectOption<string>[] = [
+  { label: '01 · IVA', value: '01' },
+  { label: 'ZZ · No aplica', value: 'ZZ' }
+]
+
 function labelOf<T extends string>(options: SelectOption<T>[], value: T | null | undefined): string {
   if (!value) return '—'
   return options.find(option => option.value === value)?.label ?? value
