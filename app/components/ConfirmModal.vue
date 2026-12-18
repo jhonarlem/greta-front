@@ -25,6 +25,7 @@ const emit = defineEmits<{
 <template>
   <UModal
     v-model:open="open"
+    :dismissible="false"
     :title="title"
     :description="description"
     :ui="{ footer: 'justify-end' }"

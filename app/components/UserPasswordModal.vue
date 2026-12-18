@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { User } from '~/types/api'
+import { MIN_PASSWORD_LENGTH } from '~/utils/validation'
 
 const props = defineProps<{
   user: User | null
@@ -27,7 +28,7 @@ watch(open, (isOpen) => {
 async function save() {
   if (!props.user) return
   formError.value = ''
-  if (form.password.length < 8) {
+  if (form.password.length < MIN_PASSWORD_LENGTH) {
     formError.value = 'La contraseña debe tener al menos 8 caracteres.'
     return
   }
@@ -52,6 +53,7 @@ async function save() {
 <template>
   <UModal
     v-model:open="open"
+    :dismissible="false"
     title="Cambiar contraseña"
     :description="`Nueva contraseña para ${user?.name ?? 'el usuario'}.`"
     :ui="{ footer: 'justify-end' }"

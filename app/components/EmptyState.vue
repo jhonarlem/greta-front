@@ -13,7 +13,7 @@ withDefaults(defineProps<{
     <span class="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
       <UIcon
         :name="icon"
-        class="size-6"
+        class="size-6 text-primary"
       />
     </span>
     <h3 class="mt-4 text-sm font-semibold text-highlighted">
