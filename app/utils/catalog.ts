@@ -42,6 +42,16 @@ export const speciesOptions: SelectOption<Species>[] = [
   { label: 'Ave', value: 'ave' },
   { label: 'Conejo', value: 'conejo' },
   { label: 'Reptil', value: 'reptil' },
+  { label: 'Hámster', value: 'hamster' },
+  { label: 'Cuy', value: 'cuy' },
+  { label: 'Hurón', value: 'huron' },
+  { label: 'Tortuga', value: 'tortuga' },
+  { label: 'Pez', value: 'pez' },
+  { label: 'Cerdo', value: 'cerdo' },
+  { label: 'Caballo', value: 'caballo' },
+  { label: 'Oveja', value: 'oveja' },
+  { label: 'Cabra', value: 'cabra' },
+  { label: 'Erizo', value: 'erizo' },
   { label: 'Otro', value: 'otro' }
 ]
 
@@ -167,13 +177,39 @@ export const paymentMethodLabel = (value: PaymentMethod | null | undefined) => l
 export const salePaymentTypeLabel = (value: SalePaymentType | null | undefined) => labelOf(salePaymentTypeOptions, value)
 export const preventiveTypeLabel = (value: PreventiveTreatmentType | null | undefined) => labelOf(preventiveTypeOptions, value)
 
+// Cada tipo de preventivo tiene un color distinto en tablas y modales.
+export function preventiveTypeColor(value: PreventiveTreatmentType | null | undefined): Color {
+  switch (value) {
+    case 'vacuna': return 'primary'
+    case 'desparasitacion': return 'success'
+    case 'otro': return 'warning'
+    default: return 'neutral'
+  }
+}
+
 export const speciesIcon: Record<Species, string> = {
   perro: 'i-lucide-dog',
   gato: 'i-lucide-cat',
   ave: 'i-lucide-bird',
   conejo: 'i-lucide-rabbit',
   reptil: 'i-lucide-turtle',
+  hamster: 'i-lucide-rat',
+  cuy: 'i-lucide-rat',
+  huron: 'i-lucide-squirrel',
+  tortuga: 'i-lucide-turtle',
+  pez: 'i-lucide-fish',
+  cerdo: 'i-lucide-piggy-bank',
+  caballo: 'i-lucide-chess-knight',
+  oveja: 'i-lucide-paw-print',
+  cabra: 'i-lucide-paw-print',
+  erizo: 'i-lucide-squirrel',
   otro: 'i-lucide-paw-print'
+}
+
+// Azul para macho y rosado para hembra en el circulo del icono de la mascota.
+export const petSexIconClass: Record<Sex, string> = {
+  macho: 'bg-primary/10 text-primary',
+  hembra: 'bg-pet-female/10 text-pet-female'
 }
 
 export function roleColor(value: Role | null | undefined): Color {
@@ -182,7 +218,7 @@ export function roleColor(value: Role | null | undefined): Color {
 
 export function petStatusColor(value: PetStatus | null | undefined): Color {
   if (value === 'activa') return 'success'
-  if (value === 'fallecida') return 'error'
+  if (value === 'inactiva' || value === 'fallecida') return 'error'
   return 'neutral'
 }
 
