@@ -1,3 +1,5 @@
+import { parseDate } from '@internationalized/date'
+
 const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 const MONTHS_LONG = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 const WEEKDAYS_LONG = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
@@ -106,6 +108,22 @@ export function toDateTimeInput(value: string | null | undefined): string {
   const parts = bogotaParts(value)
   if (!parts) return ''
   return `${parts.year}-${pad(parts.month + 1)}-${pad(parts.day)}T${pad(parts.hour)}:${pad(parts.minute)}`
+}
+
+// Convierte una fecha ISO yyyy-mm-dd al valor CalendarDate que usa UInputDate.
+export function toCalendarDate(value: string | null | undefined) {
+  if (!value) return undefined
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value)
+  if (!match) return undefined
+  return parseDate(`${match[1]}-${match[2]}-${match[3]}`)
+}
+
+// Convierte el valor de UInputDate de vuelta al formato yyyy-mm-dd de la API.
+export function calendarDateToInput(
+  value: { year: number, month: number, day: number } | null | undefined
+): string {
+  if (!value) return ''
+  return `${String(value.year).padStart(4, '0')}-${pad(value.month)}-${pad(value.day)}`
 }
 
 export function ageLabel(birthDate: string | null | undefined): string {

@@ -5,6 +5,8 @@
   --font-sans: 'Schibsted Grotesk', sans-serif;
   --font-serif: 'Schibsted Grotesk', serif;
   --font-mono: 'JetBrains Mono', monospace;
+  /* Rosado del icono de mascota hembra; el macho usa el color primario azul. */
+  --color-pet-female: oklch(71.8% 0.202 349.761);
 }
 
 /* until v5 ships --ui-font-heading */
