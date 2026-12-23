@@ -7,6 +7,8 @@
   --font-mono: 'JetBrains Mono', monospace;
   /* Rosado del icono de mascota hembra; el macho usa el color primario azul. */
   --color-pet-female: oklch(71.8% 0.202 349.761);
+  /* Morado para diferenciar las citas marcadas como no asistio. */
+  --color-no-show: oklch(61% 0.23 293);
 }
 
 /* until v5 ships --ui-font-heading */

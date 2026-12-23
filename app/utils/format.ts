@@ -1,7 +1,20 @@
 import { parseDate } from '@internationalized/date'
 
 const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
-const MONTHS_LONG = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+const MONTHS_LONG = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre'
+]
 const WEEKDAYS_LONG = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
 
 const BOGOTA_OFFSET_MS = 5 * 60 * 60 * 1000
@@ -71,10 +84,33 @@ export function formatDateLong(value: string | null | undefined): string {
   return capitalize(label)
 }
 
+export function formatMonthYear(value: string | null | undefined): string {
+  const parts = bogotaParts(value)
+  if (!parts) return '—'
+  return `${capitalize(MONTHS_LONG[parts.month] ?? '')} ${parts.year}`
+}
+
 export function formatTime(value: string | null | undefined): string {
   const parts = bogotaParts(value)
   if (!parts) return '—'
   return `${pad(parts.hour)}:${pad(parts.minute)}`
+}
+
+function timeAmPmLabel(hours: number, minutes: number): string {
+  const hour12 = hours % 12 || 12
+  const suffix = hours >= 12 ? 'p. m.' : 'a. m.'
+  return `${hour12}:${pad(minutes)} ${suffix}`
+}
+
+export function formatTimeAmPm(value: string | null | undefined): string {
+  const parts = bogotaParts(value)
+  if (!parts) return '—'
+  return timeAmPmLabel(parts.hour, parts.minute)
+}
+
+export function minutesToTimeAmPm(totalMinutes: number): string {
+  const normalized = ((totalMinutes % 1440) + 1440) % 1440
+  return timeAmPmLabel(Math.floor(normalized / 60), normalized % 60)
 }
 
 export function formatDateTime(value: string | null | undefined): string {
@@ -108,6 +144,12 @@ export function toDateTimeInput(value: string | null | undefined): string {
   const parts = bogotaParts(value)
   if (!parts) return ''
   return `${parts.year}-${pad(parts.month + 1)}-${pad(parts.day)}T${pad(parts.hour)}:${pad(parts.minute)}`
+}
+
+// Compone una fecha yyyy-mm-dd con una hora HH:mm como ISO en hora de Bogota.
+export function dateTimeInputToIso(dateInput: string, timeInput: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateInput) || !/^\d{2}:\d{2}$/.test(timeInput)) return ''
+  return `${dateInput}T${timeInput}:00-05:00`
 }
 
 // Convierte una fecha ISO yyyy-mm-dd al valor CalendarDate que usa UInputDate.
