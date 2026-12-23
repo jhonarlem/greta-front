@@ -459,6 +459,24 @@ export interface ClinicSettings {
   is_electronic_invoicing_enabled: boolean
 }
 
+export interface ClinicSettingsUpdate {
+  business_name?: string
+  trade_name?: string | null
+  nit?: string
+  dv?: number | null
+  economic_activity?: string | null
+  organization_type?: OrganizationType
+  is_vat_responsible?: boolean
+  registration_code?: string | null
+  fiscal_responsibilities?: FiscalResponsibilityCode[]
+  address?: string
+  phone?: string
+  email?: string
+  municipality_id?: string
+  logo_url?: string | null
+  is_electronic_invoicing_enabled?: boolean
+}
+
 export interface Version {
   status: string
   app_name: string
