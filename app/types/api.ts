@@ -144,6 +144,12 @@ export interface Appointment {
   updated_at: string
 }
 
+export interface AppointmentAvailability {
+  date: string
+  veterinarian_id: string
+  available_times: string[]
+}
+
 export interface Product {
   id: string
   sku: string

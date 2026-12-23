@@ -170,86 +170,13 @@ const todayLabel = formatDateLong(new Date().toISOString())
     </div>
 
     <div class="grid gap-6 xl:grid-cols-3">
-      <UCard class="xl:col-span-2">
-        <template #header>
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <h2 class="text-base font-semibold text-highlighted">
-                Agenda de hoy
-              </h2>
-              <p class="text-sm text-muted">
-                {{ data?.appointmentsTotal ?? 0 }} citas programadas
-              </p>
-            </div>
-            <UButton
-              to="/citas"
-              label="Ver agenda"
-              color="neutral"
-              variant="ghost"
-              trailing-icon="i-lucide-arrow-right"
-              size="sm"
-            />
-          </div>
-        </template>
-
-        <div
-          v-if="pending"
-          class="space-y-3"
-        >
-          <USkeleton
-            v-for="i in 3"
-            :key="i"
-            class="h-16 w-full"
-          />
-        </div>
-
-        <EmptyState
-          v-else-if="!data?.appointments?.length"
-          icon="i-lucide-calendar-check"
-          title="Sin citas para hoy"
-          description="Cuando agenden una cita aparecerá aquí con su horario y estado."
-        >
-          <UButton
-            to="/citas?nueva=1"
-            label="Agendar cita"
-            icon="i-lucide-plus"
-            size="md"
-          />
-        </EmptyState>
-
-        <div
-          v-else
-          class="divide-y divide-default"
-        >
-          <div
-            v-for="appointment in data.appointments"
-            :key="appointment.id"
-            class="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div class="flex min-w-0 items-start gap-3">
-              <div class="flex w-16 shrink-0 flex-col items-center rounded-lg bg-elevated px-2 py-1.5">
-                <span class="text-sm font-bold text-highlighted">{{ formatTime(appointment.start_at) }}</span>
-                <span class="text-[11px] text-dimmed">{{ formatTime(appointment.end_at) }}</span>
-              </div>
-              <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-highlighted">
-                  {{ appointment.pet_name }}
-                  <span class="font-normal text-muted">· {{ appointment.reason }}</span>
-                </p>
-                <p class="mt-0.5 truncate text-xs text-muted">
-                  {{ appointment.owner_name }} · {{ appointment.veterinarian_name }}
-                </p>
-              </div>
-            </div>
-            <UBadge
-              :label="appointmentStatusLabel(appointment.status)"
-              :color="appointmentStatusColor(appointment.status)"
-              variant="subtle"
-              class="self-start sm:self-center"
-            />
-          </div>
-        </div>
-      </UCard>
+      <AppointmentTodayCard
+        class="xl:col-span-2"
+        :appointments="data?.appointments ?? []"
+        :total="data?.appointmentsTotal ?? 0"
+        :loading="pending"
+        @changed="refresh()"
+      />
 
       <UCard>
         <template #header>
