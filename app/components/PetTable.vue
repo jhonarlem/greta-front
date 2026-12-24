@@ -58,7 +58,7 @@ function rowActions(pet: Pet): DropdownMenuItem[][] {
     } else if (pet.status === 'activa') {
       items.push({
         label: 'Desactivar',
-        icon: 'i-lucide-archive',
+        icon: 'i-lucide-ban',
         color: 'error',
         onSelect: () => emit('deactivate', pet)
       })
