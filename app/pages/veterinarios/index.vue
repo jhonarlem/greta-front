@@ -134,7 +134,7 @@ function rowActions(veterinarian: Veterinarian): DropdownMenuItem[][] {
     if (veterinarian.is_active) {
       items.push({
         label: 'Desactivar',
-        icon: 'i-lucide-user-x',
+        icon: 'i-lucide-ban',
         color: 'error',
         onSelect: () => askDelete(veterinarian)
       })
@@ -296,7 +296,7 @@ const columns = [
       title="Desactivar veterinario"
       :description="`${deleteTarget?.user_name ?? 'El veterinario'} dejará de estar disponible para agendar citas.`"
       confirm-label="Desactivar"
-      confirm-icon="i-lucide-user-x"
+      confirm-icon="i-lucide-ban"
       color="error"
       :loading="deleting"
       @confirm="confirmDelete"

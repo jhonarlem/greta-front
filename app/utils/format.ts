@@ -68,7 +68,37 @@ function bogotaParts(value: string | null | undefined): DateParts | null {
 
 export function formatCurrency(value: number | null | undefined): string {
   if (value === null || value === undefined) return '—'
-  return `$ ${formatDecimal(value, 0)}`
+  return `$ ${formatDecimal(value, 2)}`
+}
+
+export function formatCurrencyInput(value: number | null | undefined): string {
+  if (value === null || value === undefined) return ''
+  if (!Number.isFinite(value)) return ''
+  const fixed = Math.abs(value).toFixed(2)
+  const [integerPart = '0', decimalPart = ''] = fixed.split('.')
+  const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  const decimals = decimalPart.replace(/0+$/, '')
+  const sign = value < 0 ? '-' : ''
+  return decimals ? `${sign}${grouped},${decimals}` : `${sign}${grouped}`
+}
+
+export function parseCurrencyInput(value: string | null | undefined): number | null {
+  const trimmed = (value ?? '').trim()
+  if (!trimmed) return null
+  if (!/^-?\d{1,3}(\.\d{3})*(,\d{0,2})?$/.test(trimmed)) return null
+  const normalized = trimmed.replace(/\./g, '').replace(',', '.')
+  const parsed = Number(normalized)
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+export function formatStockInput(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return ''
+  const text = String(value).trim()
+  if (!text) return ''
+  if (!text.includes('.')) return text
+  const [integerPart = '0', decimalPart = ''] = text.split('.')
+  const decimals = decimalPart.replace(/0+$/, '')
+  return decimals ? `${integerPart}.${decimals}` : integerPart
 }
 
 export function formatDate(value: string | null | undefined): string {

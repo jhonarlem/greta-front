@@ -172,6 +172,29 @@ export const appointmentStatusLabel = (value: AppointmentStatus | null | undefin
 export const productKindLabel = (value: ProductKind | null | undefined) => labelOf(productKindOptions, value)
 export const productCategoryLabel = (value: ProductCategory | null | undefined) => labelOf(productCategoryOptions, value)
 export const productUnitLabel = (value: ProductUnit | null | undefined) => labelOf(productUnitOptions, value)
+
+const productUnitPluralLabels: Record<ProductUnit, string> = {
+  unidad: 'Unidades',
+  caja: 'Cajas',
+  frasco: 'Frascos',
+  bolsa: 'Bolsas',
+  kilo: 'Kilos',
+  litro: 'Litros',
+  dosis: 'Dosis',
+  sesion: 'Sesiones'
+}
+
+// Singular para una unidad exacta y plural para el resto de cantidades.
+export function productUnitQuantityLabel(
+  unit: ProductUnit | null | undefined,
+  quantity: string | number | null | undefined
+): string {
+  if (!unit) return '—'
+  const value = Number(quantity)
+  if (value === 1) return productUnitLabel(unit)
+  return productUnitPluralLabels[unit] ?? productUnitLabel(unit)
+}
+
 export const taxTypeLabel = (value: TaxType | null | undefined) => labelOf(taxTypeOptions, value)
 export const paymentMethodLabel = (value: PaymentMethod | null | undefined) => labelOf(paymentMethodOptions, value)
 export const salePaymentTypeLabel = (value: SalePaymentType | null | undefined) => labelOf(salePaymentTypeOptions, value)

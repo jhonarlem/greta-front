@@ -171,6 +171,39 @@ export interface Product {
   updated_at: string
 }
 
+export interface ProductStore {
+  sku: string
+  name: string
+  description: string | null
+  kind: ProductKind
+  category: ProductCategory
+  unit: ProductUnit
+  purchase_price: number | null
+  sale_price: number | null
+  tax_type: TaxType
+  tax_rate: number
+  track_stock: boolean
+  current_stock: string
+  minimum_stock: string
+}
+
+export interface ProductUpdate {
+  sku?: string
+  name?: string
+  description?: string | null
+  kind?: ProductKind
+  category?: ProductCategory
+  unit?: ProductUnit
+  purchase_price?: number | null
+  sale_price?: number | null
+  tax_type?: TaxType
+  tax_rate?: number
+  track_stock?: boolean
+  current_stock?: string
+  minimum_stock?: string
+  is_active?: boolean
+}
+
 export interface ConsultationProduct {
   id: string
   product_id: string
