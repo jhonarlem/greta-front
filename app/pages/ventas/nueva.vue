@@ -39,7 +39,7 @@ async function handleSaved(sale: Sale) {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <div class="flex items-center gap-2">
       <UButton
         to="/ventas"
@@ -56,7 +56,7 @@ async function handleSaved(sale: Sale) {
       description="Agrega productos o servicios y luego pulsa Pagar para completar la venta."
     />
 
-    <div class="grid gap-5 lg:grid-cols-3">
+    <div class="grid gap-6 lg:grid-cols-3">
       <HistoryDetailSection
         title="Productos"
         icon="i-lucide-package"

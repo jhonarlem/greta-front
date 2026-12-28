@@ -48,7 +48,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Mascotas"
       description="Pacientes registrados en la clínica. Abre una mascota para ver su carné y su historia clínica."

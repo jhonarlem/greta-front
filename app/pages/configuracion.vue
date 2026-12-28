@@ -33,7 +33,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Configuración de la clínica"
       description="Datos de la veterinaria, contacto, información fiscal y facturación electrónica."
@@ -65,11 +65,11 @@ onMounted(() => {
 
     <form
       v-else-if="clinic.settings.value"
-      class="space-y-5"
+      class="space-y-6"
       @submit.prevent="save"
     >
-      <div class="grid gap-5 xl:grid-cols-3">
-        <div class="space-y-5 xl:col-span-2">
+      <div class="grid gap-6 xl:grid-cols-3">
+        <div class="space-y-6 xl:col-span-2">
           <ClinicIdentityCard
             v-model:business-name="form.business_name"
             v-model:trade-name="form.trade_name"

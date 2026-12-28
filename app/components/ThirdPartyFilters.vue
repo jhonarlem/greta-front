@@ -32,43 +32,59 @@ function clearFilters() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 border-b border-default p-4">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+  <FilterBar
+    :has-filters="hasFilters"
+    @clear="clearFilters"
+  >
+    <UFormField
+      label="Buscar"
+      name="search"
+    >
       <UInput
         v-model="search"
         icon="i-lucide-search"
-        class="w-full sm:max-w-xs"
+        aria-label="Buscar terceros"
+        class="w-full"
       />
-      <div class="flex flex-1 flex-wrap gap-2 sm:justify-end">
-        <USelect
-          v-model="role"
-          :items="roleFilterOptions"
-          placeholder="Rol"
-          class="w-full sm:w-36"
-        />
-        <USelect
-          v-model="documentType"
-          :items="documentTypeOptions"
-          placeholder="Documento"
-          class="w-full sm:w-44"
-        />
-        <USelect
-          v-model="active"
-          :items="activeFilterOptions"
-          placeholder="Estado"
-          class="w-full sm:w-36"
-        />
-      </div>
-    </div>
-    <UButton
-      v-if="hasFilters"
-      label="Limpiar filtros"
-      icon="i-lucide-filter-x"
-      color="neutral"
-      variant="ghost"
-      size="xs"
-      class="self-start"
-      @click="clearFilters"
-    />
-  </div>
+    </UFormField>
+
+    <UFormField
+      label="Rol"
+      name="role"
+    >
+      <USelect
+        v-model="role"
+        :items="roleFilterOptions"
+        icon="i-lucide-user-round"
+        placeholder="Todos"
+        class="w-full"
+      />
+    </UFormField>
+
+    <UFormField
+      label="Documento"
+      name="document_type"
+    >
+      <USelect
+        v-model="documentType"
+        :items="documentTypeOptions"
+        icon="i-lucide-id-card"
+        placeholder="Todos"
+        class="w-full"
+      />
+    </UFormField>
+
+    <UFormField
+      label="Estado"
+      name="status"
+    >
+      <USelect
+        v-model="active"
+        :items="activeFilterOptions"
+        icon="i-lucide-circle-check"
+        placeholder="Todos"
+        class="w-full"
+      />
+    </UFormField>
+  </FilterBar>
 </template>

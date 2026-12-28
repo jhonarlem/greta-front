@@ -17,8 +17,7 @@ const {
   hasFilters,
   data,
   pending,
-  errorMessage,
-  clearFilters
+  errorMessage
 } = useSalesList()
 
 function openCreate() {
@@ -32,7 +31,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Ventas"
       description="Facturas de la clínica. Consulta pagos, productos, devoluciones y anulaciones."
@@ -60,8 +59,6 @@ onMounted(() => {
         v-model:electronic="electronicFilter"
         v-model:from="from"
         v-model:to="to"
-        :has-filters="hasFilters"
-        @clear="clearFilters"
       />
 
       <SaleTable

@@ -16,34 +16,47 @@ function clearFilters() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 border-b border-default p-4 sm:flex-row sm:items-center">
-    <UInput
-      v-model="search"
-      icon="i-lucide-search"
-      class="w-full sm:max-w-xs"
-    />
-    <div class="flex flex-1 flex-wrap items-center gap-2 sm:justify-end">
+  <FilterBar
+    :has-filters="hasFilters"
+    @clear="clearFilters"
+  >
+    <UFormField
+      label="Buscar"
+      name="search"
+      class="sm:col-span-2"
+    >
+      <UInput
+        v-model="search"
+        icon="i-lucide-search"
+        aria-label="Buscar mascotas"
+        class="w-full"
+      />
+    </UFormField>
+
+    <UFormField
+      label="Especie"
+      name="species"
+    >
       <USelect
         v-model="species"
         :items="speciesOptions"
-        placeholder="Especie"
-        class="w-full sm:w-36"
+        icon="i-lucide-paw-print"
+        placeholder="Todas"
+        class="w-full"
       />
+    </UFormField>
+
+    <UFormField
+      label="Estado"
+      name="status"
+    >
       <USelect
         v-model="status"
         :items="petStatusOptions"
-        placeholder="Estado"
-        class="w-full sm:w-36"
+        icon="i-lucide-circle-check"
+        placeholder="Todos"
+        class="w-full"
       />
-      <UButton
-        v-if="hasFilters"
-        label="Limpiar filtros"
-        icon="i-lucide-filter-x"
-        color="neutral"
-        variant="ghost"
-        size="xs"
-        @click="clearFilters"
-      />
-    </div>
-  </div>
+    </UFormField>
+  </FilterBar>
 </template>

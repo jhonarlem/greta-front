@@ -13,11 +13,11 @@ const petIconClass = computed(() => props.pet ? petSexIconClass[props.pet.sex] :
 </script>
 
 <template>
-  <UCard :ui="{ body: 'p-5 sm:p-6' }">
+  <UCard>
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div class="flex items-start gap-4">
         <span
-          class="flex size-14 shrink-0 items-center justify-center rounded-2xl"
+          class="flex size-14 shrink-0 items-center justify-center rounded-xl"
           :class="petIconClass"
         >
           <UIcon

@@ -1,33 +1,24 @@
 <script setup lang="ts">
-type SectionColor = 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error' | 'neutral'
+import type { UiTone } from '~/utils/tone'
+import { toneChipClasses } from '~/utils/tone'
 
 withDefaults(defineProps<{
   title: string
   icon: string
-  color?: SectionColor
+  color?: UiTone
   flush?: boolean
 }>(), {
   color: 'primary',
   flush: false
 })
-
-const colorClasses: Record<SectionColor, string> = {
-  primary: 'bg-primary/10 text-primary',
-  secondary: 'bg-secondary/10 text-secondary',
-  success: 'bg-success/10 text-success',
-  info: 'bg-info/10 text-info',
-  warning: 'bg-warning/10 text-warning',
-  error: 'bg-error/10 text-error',
-  neutral: 'bg-elevated text-toned'
-}
 </script>
 
 <template>
-  <section class="overflow-hidden rounded-xl border border-default bg-elevated/20">
-    <div class="flex items-center gap-2.5 border-b border-default px-4 py-3">
+  <section class="overflow-hidden rounded-xl border border-default bg-default">
+    <div class="flex items-center gap-3 border-b border-default px-4 py-3 sm:px-6">
       <span
         class="flex size-8 shrink-0 items-center justify-center rounded-lg"
-        :class="colorClasses[color]"
+        :class="toneChipClasses[color]"
       >
         <UIcon
           :name="icon"
@@ -44,7 +35,7 @@ const colorClasses: Record<SectionColor, string> = {
         <slot name="actions" />
       </div>
     </div>
-    <div :class="flush ? '' : 'p-4'">
+    <div :class="flush ? '' : 'p-4 sm:p-6'">
       <slot />
     </div>
   </section>

@@ -38,10 +38,6 @@ const columns: TableColumn<PreventiveAlert>[] = [
     :data="alerts"
     :columns="columns"
     :loading="loading"
-    :ui="{
-      td: 'text-toned',
-      separator: 'bg-(--ui-border)'
-    }"
   >
     <template #pet_name-cell="{ row }">
       <div class="min-w-0">

@@ -44,7 +44,7 @@ async function handleVoided() {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <div class="flex items-center gap-2">
       <UButton
         to="/ventas"
@@ -81,13 +81,13 @@ async function handleVoided() {
         @void="voidOpen = true"
       />
 
-      <div class="grid gap-5 xl:grid-cols-3">
+      <div class="grid gap-6 xl:grid-cols-3">
         <SaleDetailItems
           :sale="sale"
           class="xl:col-span-2"
         />
 
-        <div class="space-y-5">
+        <div class="space-y-6">
           <SaleDetailBilling :sale="sale" />
           <SaleDetailSummary :sale="sale" />
           <SaleDetailPayments :sale="sale" />

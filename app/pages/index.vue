@@ -114,7 +114,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
     >
       <div class="relative isolate bg-linear-to-br from-primary/12 via-elevated to-elevated px-5 py-6 sm:px-7 sm:py-7">
         <div class="pointer-events-none absolute -right-10 -top-16 size-56 rounded-full bg-primary/10 blur-3xl" />
-        <div class="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p class="text-sm font-medium text-primary">
               {{ todayLabel }}<span v-if="clinicName"> · {{ clinicName }}</span>
@@ -122,30 +122,35 @@ const todayLabel = formatDateLong(new Date().toISOString())
             <h1 class="mt-1 text-2xl font-bold tracking-tight text-highlighted sm:text-3xl">
               {{ greeting }}, {{ firstName }}
             </h1>
-            <p class="mt-2 max-w-xl text-sm text-muted">
+            <p class="mt-2 max-w-lg text-sm leading-relaxed text-toned">
               Este es el resumen de tu veterinaria. Revisa la agenda del día, las próximas dosis y el estado del inventario.
             </p>
           </div>
 
-          <div class="flex flex-wrap gap-2">
+          <div class="flex shrink-0 flex-wrap items-center gap-2">
             <UButton
               to="/citas?nueva=1"
               icon="i-lucide-calendar-plus"
               label="Nueva cita"
+              size="sm"
               color="primary"
             />
             <UButton
               to="/mascotas?nueva=1"
               icon="i-lucide-plus"
               label="Nueva mascota"
-              color="primary"
+              size="sm"
+              color="neutral"
+              variant="subtle"
             />
             <UButton
               v-if="auth.canManage"
               to="/ventas/nueva"
               icon="i-lucide-receipt-text"
               label="Registrar venta"
-              color="primary"
+              size="sm"
+              color="neutral"
+              variant="subtle"
             />
             <UButton
               icon="i-lucide-refresh-cw"
@@ -226,7 +231,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
               <h2 class="text-base font-semibold text-highlighted">
                 Próximas dosis
               </h2>
-              <p class="text-sm text-muted">
+              <p class="text-sm text-toned">
                 Vacunas y desparasitaciones
               </p>
             </div>
@@ -274,7 +279,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
               <p class="truncate text-xs text-muted">
                 {{ alert.biological_name }}
               </p>
-              <p class="mt-0.5 text-xs text-dimmed">
+              <p class="mt-0.5 text-xs text-muted">
                 Próxima dosis: {{ formatDate(alert.next_dose_date) }}
               </p>
             </div>
@@ -315,7 +320,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
               <h2 class="text-base font-semibold text-highlighted">
                 Inventario bajo
               </h2>
-              <p class="text-sm text-muted">
+              <p class="text-sm text-toned">
                 Productos que necesitan reposición
               </p>
             </div>
@@ -381,7 +386,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
               <h2 class="text-base font-semibold text-highlighted">
                 Ventas recientes
               </h2>
-              <p class="text-sm text-muted">
+              <p class="text-sm text-toned">
                 Últimos movimientos del mes
               </p>
             </div>

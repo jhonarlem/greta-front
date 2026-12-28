@@ -151,7 +151,7 @@ const columns = [
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Usuarios"
       description="Cuentas con acceso al sistema."
@@ -255,7 +255,7 @@ const columns = [
         #footer
       >
         <div class="flex items-center justify-between gap-3">
-          <p class="text-sm text-muted">
+          <p class="text-sm text-toned">
             {{ data.total }} usuarios
           </p>
           <UPagination

@@ -16,13 +16,13 @@ const auth = useAuthStore()
 </script>
 
 <template>
-  <UCard :ui="{ body: 'p-5 sm:p-6' }">
+  <UCard>
     <div
       v-if="loading && !pet"
       class="space-y-4"
     >
       <div class="flex items-start gap-4">
-        <USkeleton class="size-14 rounded-2xl" />
+        <USkeleton class="size-14 rounded-xl" />
         <div class="flex-1 space-y-2">
           <USkeleton class="h-7 w-48" />
           <USkeleton class="h-4 w-72" />
@@ -39,10 +39,10 @@ const auth = useAuthStore()
     </div>
 
     <template v-else-if="pet">
-      <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div class="flex items-start gap-4">
           <span
-            class="flex size-14 shrink-0 items-center justify-center rounded-2xl"
+            class="flex size-14 shrink-0 items-center justify-center rounded-xl"
             :class="petSexIconClass[pet.sex]"
           >
             <UIcon
