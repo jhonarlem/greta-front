@@ -15,10 +15,12 @@ const apiError = useApiError()
 const email = ref('')
 const password = ref('')
 const error = ref('')
+const submitting = ref(false)
 
 async function submit() {
-  if (auth.loading) return
+  if (submitting.value) return
   error.value = ''
+  submitting.value = true
   try {
     await auth.login(email.value.trim(), password.value)
     const rawRedirect
@@ -33,6 +35,8 @@ async function submit() {
       err,
       'No pudimos iniciar sesión. Revisa tus credenciales.'
     )
+  } finally {
+    submitting.value = false
   }
 }
 </script>
@@ -95,7 +99,7 @@ async function submit() {
           type="submit"
           icon="i-lucide-arrow-right"
           size="lg"
-          :loading="auth.loading"
+          :loading="submitting"
         >
           <span class="font-semibold">Entrar</span>
         </UButton>

@@ -10,7 +10,7 @@ const api = useApi()
 const apiError = useApiError()
 const toast = useToast()
 
-const { data: vetProfile } = await useAsyncData(
+const { data: vetProfile } = useLazyAsyncData(
   'my-vet-profile',
   async () => {
     if (!auth.isVeterinario) return null

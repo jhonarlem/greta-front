@@ -16,7 +16,7 @@ const {
   pending,
   error,
   refresh
-} = await usePetsList()
+} = usePetsList()
 
 const {
   canCreate,

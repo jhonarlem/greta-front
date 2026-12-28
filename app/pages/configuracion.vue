@@ -27,8 +27,8 @@ const {
   selectedId: () => form.municipality_id
 })
 
-onMounted(async () => {
-  if (!clinic.settings.value) await clinic.load(true)
+onMounted(() => {
+  if (!clinic.settings.value) void clinic.load()
 })
 </script>
 

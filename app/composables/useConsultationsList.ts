@@ -1,6 +1,6 @@
 import type { Consultation, Paginated } from '~/types/api'
 
-export async function useConsultationsList() {
+export function useConsultationsList() {
   const api = useApi()
   const page = ref(1)
   const petFilter = ref<string | undefined>()
@@ -19,7 +19,7 @@ export async function useConsultationsList() {
     || to.value
   ))
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useLazyAsyncData(
     'consultations-list',
     () => {
       const query: Record<string, unknown> = { page: page.value }
