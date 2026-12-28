@@ -9,7 +9,7 @@
     </main>
 
     <footer class="relative px-4 pb-6">
-      <p class="text-center text-xs text-dimmed">
+      <p class="text-center text-xs text-muted">
         Hecho con 💙 para la materia Ingeniería Web · CUN
       </p>
     </footer>

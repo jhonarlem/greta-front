@@ -87,6 +87,7 @@ function clearFilters() {
           v-model="status"
           :items="appointmentStatusOptions"
           placeholder="Todos los estados"
+          aria-label="Filtrar citas por estado"
           class="w-full sm:w-48"
         />
         <UButton
@@ -94,8 +95,8 @@ function clearFilters() {
           label="Limpiar filtros"
           icon="i-lucide-filter-x"
           color="neutral"
-          variant="ghost"
-          size="xs"
+          variant="subtle"
+          size="sm"
           @click="clearFilters"
         />
       </div>

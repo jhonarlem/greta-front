@@ -111,7 +111,7 @@ watch([pending, appointments], openEditFromQuery, { immediate: true })
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Agenda"
       description="Calendario de citas por día, semana y mes. Haz clic en una cita para ver el detalle o en un horario libre para agendar."

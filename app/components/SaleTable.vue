@@ -44,26 +44,23 @@ const columns: TableColumn<Sale>[] = [
     :data="sales"
     :columns="columns"
     :loading="loading"
-    :ui="{
-      td: 'text-toned',
-      separator: 'bg-(--ui-border)'
-    }"
   >
     <template #consecutive_number-cell="{ row }">
       <div>
-        <p class="font-mono text-sm font-semibold text-highlighted">
-          {{ row.original.consecutive_number }}
-        </p>
-        <p class="font-mono text-xs tabular-nums text-toned">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-mono text-sm font-semibold text-highlighted">
+            {{ row.original.consecutive_number }}
+          </p>
+          <UBadge
+            :label="row.original.is_electronic ? electronicStatusLabel(row.original.electronic_status) : 'POS'"
+            :color="row.original.is_electronic ? electronicStatusColor(row.original.electronic_status) : 'info'"
+            variant="subtle"
+            size="sm"
+          />
+        </div>
+        <p class="mt-0.5 font-mono text-xs tabular-nums text-toned">
           {{ formatDateTime(row.original.created_at) }}
         </p>
-        <UBadge
-          :label="row.original.is_electronic ? electronicStatusLabel(row.original.electronic_status) : 'POS'"
-          :color="row.original.is_electronic ? electronicStatusColor(row.original.electronic_status) : 'info'"
-          variant="subtle"
-          size="sm"
-          class="mt-1"
-        />
       </div>
     </template>
 

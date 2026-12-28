@@ -41,13 +41,6 @@ export function useSalesList() {
     ? apiError.message(error.value, 'No pudimos cargar las ventas.')
     : '')
 
-  function clearFilters() {
-    statusFilter.value = undefined
-    electronicFilter.value = undefined
-    from.value = ''
-    to.value = ''
-  }
-
   return {
     page,
     statusFilter,
@@ -58,7 +51,6 @@ export function useSalesList() {
     data,
     pending,
     errorMessage,
-    refresh,
-    clearFilters
+    refresh
   }
 }

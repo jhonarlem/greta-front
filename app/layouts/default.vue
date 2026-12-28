@@ -11,12 +11,21 @@ const isActive = (path: string) => path === '/' ? route.path === '/' : route.pat
 function buildItems(items: { label: string, icon: string, to: string, roles?: Role[] }[]): NavigationMenuItem[] {
   return items
     .filter(item => !item.roles || (auth.user && item.roles.includes(auth.user.role)))
-    .map(item => ({
-      label: item.label,
-      icon: item.icon,
-      to: item.to,
-      active: isActive(item.to)
-    }))
+    .map((item) => {
+      const active = isActive(item.to)
+      return {
+        label: item.label,
+        icon: item.icon,
+        to: item.to,
+        active,
+        ui: active
+          ? undefined
+          : {
+              link: 'text-toned',
+              linkLeadingIcon: 'text-muted'
+            }
+      }
+    })
 }
 
 const menuItems = computed<NavigationMenuItem[][]>(() => {

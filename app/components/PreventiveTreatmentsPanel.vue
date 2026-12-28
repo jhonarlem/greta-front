@@ -39,7 +39,6 @@ const page = defineModel<number>('page', { required: true })
         v-model:type="typeFilter"
         v-model:from="from"
         v-model:to="to"
-        :has-filters="hasFilters"
       />
 
       <PreventiveTreatmentsTable

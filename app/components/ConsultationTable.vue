@@ -36,7 +36,6 @@ const columns: TableColumn<Consultation>[] = [
     :data="consultations"
     :columns="columns"
     :loading="loading"
-    :ui="{ separator: 'bg-(--ui-border)' }"
   >
     <template #consulted_at-cell="{ row }">
       <span class="text-sm text-toned">{{ formatDateTime(row.original.consulted_at) }}</span>
