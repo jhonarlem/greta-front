@@ -18,7 +18,10 @@ const columns: TableColumn<ConsultationProduct>[] = [
   <UTable
     :data="products"
     :columns="columns"
-    :ui="{ td: 'text-toned' }"
+    :ui="{
+      td: 'text-toned',
+      separator: 'bg-(--ui-border)'
+    }"
   >
     <template #product_name-cell="{ row }">
       <div>
@@ -34,13 +37,13 @@ const columns: TableColumn<ConsultationProduct>[] = [
       </div>
     </template>
     <template #quantity-cell="{ row }">
-      <span class="text-sm text-toned">{{ formatQuantity(row.original.quantity) }}</span>
+      <span class="font-mono text-sm tabular-nums text-toned">{{ formatQuantity(row.original.quantity) }}</span>
     </template>
     <template #unit_price-cell="{ row }">
-      <span class="text-sm text-toned">{{ formatCurrency(row.original.unit_price) }}</span>
+      <span class="font-mono text-sm tabular-nums text-toned">{{ formatCurrency(row.original.unit_price) }}</span>
     </template>
     <template #subtotal-cell="{ row }">
-      <span class="text-sm font-semibold text-highlighted">{{ formatCurrency(row.original.subtotal) }}</span>
+      <span class="font-mono text-sm font-semibold tabular-nums text-highlighted">{{ formatCurrency(row.original.subtotal) }}</span>
     </template>
   </UTable>
 </template>
