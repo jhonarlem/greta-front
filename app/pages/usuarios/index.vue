@@ -30,7 +30,7 @@ function notifyError(title: string, err: unknown) {
 
 const page = ref(1)
 
-const { data, pending, error, refresh } = await useAsyncData(
+const { data, pending, error, refresh } = useLazyAsyncData(
   'users-list',
   () => api.get<Paginated<User>>('/users', { page: page.value }),
   { watch: [page] }

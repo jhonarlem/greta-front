@@ -24,7 +24,7 @@ const {
   error,
   refresh,
   openDay
-} = await useAppointmentsCalendar({
+} = useAppointmentsCalendar({
   view: requestedDate ? 'day' : 'week',
   date: requestedDate
 })
@@ -90,20 +90,24 @@ function handleDetailStatus(status: AppointmentStatus) {
   if (appointment) requestStatusChange(appointment, status)
 }
 
-onMounted(() => {
-  if (route.query.nueva === '1') {
-    openCreate(undefined, typeof route.query.pet_id === 'string' ? route.query.pet_id : undefined)
-  }
-
+function openEditFromQuery() {
   const editId = typeof route.query.editar === 'string' ? route.query.editar : ''
-  if (!editId) return
+  if (!editId || pending.value) return
   const appointment = appointments.value.find(item => item.id === editId)
   if (!appointment) return
   openEdit(appointment)
   const query = { ...route.query }
   delete query.editar
   void router.replace({ query })
+}
+
+onMounted(() => {
+  if (route.query.nueva === '1') {
+    openCreate(undefined, typeof route.query.pet_id === 'string' ? route.query.pet_id : undefined)
+  }
 })
+
+watch([pending, appointments], openEditFromQuery, { immediate: true })
 </script>
 
 <template>

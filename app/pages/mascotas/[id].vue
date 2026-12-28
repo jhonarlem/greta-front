@@ -29,7 +29,7 @@ const {
   selectedEvent,
   openEvent,
   handleSaved
-} = await usePetDetail(petId)
+} = usePetDetail(petId)
 
 useHead({
   title: computed(() => pet.value ? `${pet.value.name} · Ficha` : 'Ficha de la mascota')

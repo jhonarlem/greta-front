@@ -5,7 +5,7 @@ interface UseProductsListOptions {
   initialLowStock?: boolean
 }
 
-export async function useProductsList(options: UseProductsListOptions = {}) {
+export function useProductsList(options: UseProductsListOptions = {}) {
   const api = useApi()
   const page = ref(1)
   const searchInput = ref('')
@@ -35,7 +35,7 @@ export async function useProductsList(options: UseProductsListOptions = {}) {
     || lowStock.value
   ))
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useLazyAsyncData(
     'products-list',
     () => {
       const query: Record<string, unknown> = { page: page.value }

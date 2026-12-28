@@ -1,6 +1,6 @@
 import type { Paginated, PreventiveAlert } from '~/types/api'
 
-export async function usePreventiveAlerts() {
+export function usePreventiveAlerts() {
   const api = useApi()
   const apiError = useApiError()
   const days = ref(15)
@@ -10,7 +10,7 @@ export async function usePreventiveAlerts() {
     page.value = 1
   }, { flush: 'sync' })
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useLazyAsyncData(
     'preventive-alerts',
     () => api.get<Paginated<PreventiveAlert>>('/preventive-treatments/alerts', {
       days: days.value,

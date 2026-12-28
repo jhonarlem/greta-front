@@ -155,17 +155,8 @@ export function useThirdPartyForm(options: UseThirdPartyFormOptions) {
     }
   }
 
-  async function fetchAll<T>(path: string): Promise<T[]> {
-    const items: T[] = []
-    let page = 1
-    let lastPage: number
-    do {
-      const response = await api.get<Paginated<T>>(path, { page })
-      items.push(...response.data)
-      lastPage = response.last_page
-      page++
-    } while (page <= lastPage)
-    return items
+  function fetchAll<T>(path: string): Promise<T[]> {
+    return fetchAllPages<T>(api, path)
   }
 
   // Solo ofrece cuentas sin otro tercero vinculado y conserva la cuenta actual

@@ -39,28 +39,69 @@ const firstName = computed(() => {
   return name || 'de nuevo'
 })
 
-const { data, pending, refresh } = await useAsyncData('dashboard-home', async () => {
-  const [pets, appointments, alerts, lowStock, sales] = await Promise.all([
-    safe(api.get<Paginated<Pet>>('/pets', { page: 1 })),
-    safe(api.get<Paginated<Appointment>>('/appointments', { from: today, to: today, page: 1 })),
-    safe(api.get<Paginated<PreventiveAlert>>('/preventive-treatments/alerts', { days: 15, page: 1 })),
-    auth.canManage ? safe(api.get<Paginated<Product>>('/products', { low_stock: true, page: 1 })) : Promise.resolve(null),
-    safe(api.get<Paginated<Sale>>('/sales', { from: monthStart, to: today, page: 1 }))
-  ])
+const {
+  data: petsPage,
+  pending: petsPending,
+  refresh: refreshPets
+} = useLazyAsyncData('dashboard-pets', () => safe(api.get<Paginated<Pet>>('/pets', { page: 1 })))
 
-  return {
-    petsTotal: pets?.total ?? 0,
-    pets: pets?.data ?? [],
-    appointmentsTotal: appointments?.total ?? 0,
-    appointments: appointments?.data ?? [],
-    alertsTotal: alerts?.total ?? 0,
-    alerts: alerts?.data ?? [],
-    lowStockTotal: lowStock?.total ?? 0,
-    lowStock: lowStock?.data ?? [],
-    salesTotal: sales?.total ?? 0,
-    recentSales: sales?.data?.slice(0, 5) ?? []
+const {
+  data: appointmentsPage,
+  pending: appointmentsPending,
+  refresh: refreshAppointments
+} = useLazyAsyncData('dashboard-appointments', () => safe(api.get<Paginated<Appointment>>(
+  '/appointments', { from: today, to: today, page: 1 }
+)))
+
+const {
+  data: alertsPage,
+  pending: alertsPending,
+  refresh: refreshAlerts
+} = useLazyAsyncData('dashboard-alerts', () => safe(api.get<Paginated<PreventiveAlert>>(
+  '/preventive-treatments/alerts', { days: 15, page: 1 }
+)))
+
+const {
+  data: lowStockPage,
+  pending: lowStockPending,
+  refresh: refreshLowStock
+} = useLazyAsyncData('dashboard-low-stock', () => auth.canManage
+  ? safe(api.get<Paginated<Product>>('/products', { low_stock: true, page: 1 }))
+  : Promise.resolve(null))
+
+const {
+  data: salesPage,
+  pending: salesPending,
+  refresh: refreshSales
+} = useLazyAsyncData('dashboard-sales', () => safe(api.get<Paginated<Sale>>(
+  '/sales', { from: monthStart, to: today, page: 1 }
+)))
+
+const petsTotal = computed(() => petsPage.value?.total ?? 0)
+const appointments = computed(() => appointmentsPage.value?.data ?? [])
+const appointmentsTotal = computed(() => appointmentsPage.value?.total ?? 0)
+const alerts = computed(() => alertsPage.value?.data ?? [])
+const alertsTotal = computed(() => alertsPage.value?.total ?? 0)
+const lowStock = computed(() => lowStockPage.value?.data ?? [])
+const lowStockTotal = computed(() => lowStockPage.value?.total ?? 0)
+const salesTotal = computed(() => salesPage.value?.total ?? 0)
+const recentSales = computed(() => salesPage.value?.data?.slice(0, 5) ?? [])
+
+const refreshing = ref(false)
+async function refreshDashboard() {
+  refreshing.value = true
+  try {
+    await Promise.all([
+      refreshPets(),
+      refreshAppointments(),
+      refreshAlerts(),
+      refreshLowStock(),
+      refreshSales()
+    ])
+  } finally {
+    refreshing.value = false
   }
-})
+}
 
 const todayLabel = formatDateLong(new Date().toISOString())
 </script>
@@ -110,9 +151,9 @@ const todayLabel = formatDateLong(new Date().toISOString())
               icon="i-lucide-refresh-cw"
               color="primary"
               variant="ghost"
-              :loading="pending"
+              :loading="refreshing"
               aria-label="Actualizar inicio"
-              @click="refresh()"
+              @click="refreshDashboard()"
             />
           </div>
         </div>
@@ -122,60 +163,60 @@ const todayLabel = formatDateLong(new Date().toISOString())
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <StatCard
         label="Citas de hoy"
-        :value="data?.appointmentsTotal ?? 0"
+        :value="appointmentsTotal"
         icon="i-lucide-calendar-days"
         color="info"
         hint="Agenda programada para el día"
         to="/citas"
-        :loading="pending"
+        :loading="appointmentsPending"
       />
       <StatCard
         label="Mascotas"
-        :value="data?.petsTotal ?? 0"
+        :value="petsTotal"
         icon="i-lucide-paw-print"
         color="primary"
         hint="Pacientes registrados"
         to="/mascotas"
-        :loading="pending"
+        :loading="petsPending"
       />
       <StatCard
         label="Próximas dosis"
-        :value="data?.alertsTotal ?? 0"
+        :value="alertsTotal"
         icon="i-lucide-bell-ring"
         color="warning"
         hint="Vencen en los próximos 15 días"
         to="/tratamientos"
-        :loading="pending"
+        :loading="alertsPending"
       />
       <StatCard
         v-if="auth.canManage"
         label="Inventario bajo"
-        :value="data?.lowStockTotal ?? 0"
+        :value="lowStockTotal"
         icon="i-lucide-package-minus"
         color="error"
         hint="Productos por debajo del mínimo"
         to="/productos?stock=bajo"
-        :loading="pending"
+        :loading="lowStockPending"
       />
       <StatCard
         v-else
         label="Ventas del mes"
-        :value="data?.salesTotal ?? 0"
+        :value="salesTotal"
         icon="i-lucide-receipt"
         color="success"
         hint="Ventas registradas este mes"
         to="/ventas"
-        :loading="pending"
+        :loading="salesPending"
       />
     </div>
 
     <div class="grid gap-6 xl:grid-cols-3">
       <AppointmentTodayCard
         class="xl:col-span-2"
-        :appointments="data?.appointments ?? []"
-        :total="data?.appointmentsTotal ?? 0"
-        :loading="pending"
-        @changed="refresh()"
+        :appointments="appointments"
+        :total="appointmentsTotal"
+        :loading="appointmentsPending"
+        @changed="refreshAppointments()"
       />
 
       <UCard>
@@ -197,7 +238,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
         </template>
 
         <div
-          v-if="pending"
+          v-if="alertsPending"
           class="space-y-3"
         >
           <USkeleton
@@ -208,7 +249,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
         </div>
 
         <EmptyState
-          v-else-if="!data?.alerts?.length"
+          v-else-if="!alerts.length"
           icon="i-lucide-bell-off"
           title="Todo al día"
           description="No hay dosis por vencer en los próximos 15 días."
@@ -219,7 +260,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
           class="divide-y divide-default"
         >
           <div
-            v-for="alert in data.alerts.slice(0, 5)"
+            v-for="alert in alerts.slice(0, 5)"
             :key="alert.id"
             class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
           >
@@ -247,7 +288,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
         </div>
 
         <template
-          v-if="data?.alerts?.length"
+          v-if="alerts.length"
           #footer
         >
           <UButton
@@ -289,8 +330,19 @@ const todayLabel = formatDateLong(new Date().toISOString())
           </div>
         </template>
 
+        <div
+          v-if="lowStockPending"
+          class="space-y-3"
+        >
+          <USkeleton
+            v-for="i in 3"
+            :key="i"
+            class="h-14 w-full"
+          />
+        </div>
+
         <EmptyState
-          v-if="!pending && !data?.lowStock?.length"
+          v-else-if="!lowStock.length"
           icon="i-lucide-package-check"
           title="Inventario saludable"
           description="Todos los productos están por encima del stock mínimo."
@@ -301,7 +353,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
           class="divide-y divide-default"
         >
           <div
-            v-for="product in data?.lowStock?.slice(0, 6) ?? []"
+            v-for="product in lowStock.slice(0, 6)"
             :key="product.id"
             class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
           >
@@ -344,8 +396,19 @@ const todayLabel = formatDateLong(new Date().toISOString())
           </div>
         </template>
 
+        <div
+          v-if="salesPending"
+          class="space-y-3"
+        >
+          <USkeleton
+            v-for="i in 3"
+            :key="i"
+            class="h-14 w-full"
+          />
+        </div>
+
         <EmptyState
-          v-if="!pending && !data?.recentSales?.length"
+          v-else-if="!recentSales.length"
           icon="i-lucide-receipt-text"
           title="Sin ventas todavía"
           description="Las ventas emitidas aparecerán en este resumen."
@@ -356,7 +419,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
           class="divide-y divide-default"
         >
           <div
-            v-for="sale in data?.recentSales ?? []"
+            v-for="sale in recentSales"
             :key="sale.id"
             class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
           >

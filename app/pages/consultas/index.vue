@@ -19,7 +19,7 @@ const {
   data,
   pending,
   error
-} = await useConsultationsList()
+} = useConsultationsList()
 
 function openCreate() {
   if (!auth.canManage) return

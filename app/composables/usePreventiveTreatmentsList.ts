@@ -1,6 +1,6 @@
 import type { Paginated, PreventiveTreatment, PreventiveTreatmentType } from '~/types/api'
 
-export async function usePreventiveTreatmentsList() {
+export function usePreventiveTreatmentsList() {
   const api = useApi()
   const apiError = useApiError()
   const page = ref(1)
@@ -22,7 +22,7 @@ export async function usePreventiveTreatmentsList() {
     || to.value
   ))
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useLazyAsyncData(
     'preventive-treatments',
     () => {
       const query: Record<string, unknown> = { page: page.value }

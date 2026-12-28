@@ -23,7 +23,7 @@ const {
   pending,
   error,
   refresh
-} = await useProductsList({
+} = useProductsList({
   initialLowStock: route.query.stock === 'bajo'
 })
 

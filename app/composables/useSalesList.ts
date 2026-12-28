@@ -4,7 +4,7 @@ function monthStart(): string {
   return `${todayInput().slice(0, 8)}01`
 }
 
-export async function useSalesList() {
+export function useSalesList() {
   const api = useApi()
   const apiError = useApiError()
   const page = ref(1)
@@ -24,7 +24,7 @@ export async function useSalesList() {
     || to.value
   ))
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useLazyAsyncData(
     'sales-list',
     () => {
       const query: Record<string, unknown> = { page: page.value }

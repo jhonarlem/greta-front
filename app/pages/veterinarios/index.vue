@@ -37,7 +37,7 @@ watch([search, activeFilter], () => {
   page.value = 1
 })
 
-const { data, pending, error, refresh } = await useAsyncData(
+const { data, pending, error, refresh } = useLazyAsyncData(
   'veterinarians-list',
   () => {
     const query: Record<string, unknown> = { page: page.value }

@@ -1,27 +1,33 @@
 import type { ComputedRef } from 'vue'
 import type { Consultation, Pet } from '~/types/api'
 
-export async function useConsultationDetail(consultationId: ComputedRef<string>) {
+export function useConsultationDetail(consultationId: ComputedRef<string>) {
   const api = useApi()
   const apiError = useApiError()
 
-  const { data, pending, error } = await useAsyncData(
+  const { data, pending, error } = useLazyAsyncData(
     () => `consultation-${consultationId.value}`,
-    async () => {
-      const response = await api.get<{ data: Consultation }>(`/consultations/${consultationId.value}`)
-      let pet: Pet | null = null
-      try {
-        const petResponse = await api.get<{ data: Pet }>(`/pets/${response.data.pet_id}`)
-        pet = petResponse.data
-      } catch {
-        // La consulta sigue disponible aunque no se pueda cargar la ficha de la mascota.
-      }
-      return { consultation: response.data, pet }
-    }
+    () => api.get<{ data: Consultation }>(`/consultations/${consultationId.value}`)
   )
 
-  const consultation = computed(() => data.value?.consultation ?? null)
-  const pet = computed(() => data.value?.pet ?? null)
+  const consultation = computed(() => data.value?.data ?? null)
+  const pet = ref<Pet | null>(null)
+  let petRequestId = 0
+
+  // La ficha de la mascota se carga aparte para no retrasar el detalle de la consulta.
+  watch(consultation, async (current) => {
+    const requestId = ++petRequestId
+    pet.value = null
+    if (!current) return
+    try {
+      const response = await api.get<{ data: Pet }>(`/pets/${current.pet_id}`)
+      if (requestId !== petRequestId) return
+      pet.value = response.data
+    } catch {
+      // La consulta sigue disponible aunque no se pueda cargar la ficha de la mascota.
+    }
+  }, { immediate: true })
+
   const errorMessage = computed(() => error.value
     ? apiError.message(error.value, 'No pudimos cargar la consulta.')
     : '')

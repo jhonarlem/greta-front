@@ -1,4 +1,4 @@
-import type { Appointment, Paginated, SelectOption, Veterinarian } from '~/types/api'
+import type { Appointment, SelectOption, Veterinarian } from '~/types/api'
 
 interface UseAppointmentVeterinariansOptions {
   currentAppointment: () => Appointment | null
@@ -12,17 +12,8 @@ export function useAppointmentVeterinarians(options: UseAppointmentVeterinarians
   const vetOptions = ref<SelectOption<string>[]>([])
   const vetsLoading = ref(false)
 
-  async function fetchAll<T>(path: string, query: Record<string, unknown> = {}): Promise<T[]> {
-    const items: T[] = []
-    let page = 1
-    let lastPage: number
-    do {
-      const response = await api.get<Paginated<T>>(path, { ...query, page })
-      items.push(...response.data)
-      lastPage = response.last_page
-      page++
-    } while (page <= lastPage)
-    return items
+  function fetchAll<T>(path: string, query: Record<string, unknown> = {}): Promise<T[]> {
+    return fetchAllPages<T>(api, path, query)
   }
 
   function vetLabel(veterinarian: Veterinarian): string {

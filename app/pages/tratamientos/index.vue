@@ -13,32 +13,28 @@ const toast = useToast()
 
 const tab = ref<'alerts' | 'treatments'>(route.query.tab === 'alerts' ? 'alerts' : 'treatments')
 
-const [
-  {
-    days: alertDays,
-    page: alertPage,
-    data: alertsData,
-    pending: alertsPending,
-    errorMessage: alertsErrorMessage,
-    refresh: refreshAlerts
-  },
-  {
-    page: treatmentsPage,
-    petFilter,
-    veterinarianFilter,
-    typeFilter,
-    from,
-    to,
-    hasFilters: treatmentsHasFilters,
-    data: treatmentsData,
-    pending: treatmentsPending,
-    errorMessage: treatmentsErrorMessage,
-    refresh: refreshTreatments
-  }
-] = await Promise.all([
-  usePreventiveAlerts(),
-  usePreventiveTreatmentsList()
-])
+const {
+  days: alertDays,
+  page: alertPage,
+  data: alertsData,
+  pending: alertsPending,
+  errorMessage: alertsErrorMessage,
+  refresh: refreshAlerts
+} = usePreventiveAlerts()
+
+const {
+  page: treatmentsPage,
+  petFilter,
+  veterinarianFilter,
+  typeFilter,
+  from,
+  to,
+  hasFilters: treatmentsHasFilters,
+  data: treatmentsData,
+  pending: treatmentsPending,
+  errorMessage: treatmentsErrorMessage,
+  refresh: refreshTreatments
+} = usePreventiveTreatmentsList()
 
 const formOpen = ref(false)
 const presetPetId = ref<string | undefined>()
