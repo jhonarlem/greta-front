@@ -95,7 +95,7 @@ const {
                 v-model="form.dv"
                 readonly
                 title="Calculado automáticamente"
-                class="w-full text-center"
+                class="w-full text-left"
               />
             </UFormField>
             <UButton

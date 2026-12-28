@@ -69,13 +69,18 @@ export function clinicSettingsToForm(settings: ClinicSettings): ClinicSettingsFo
   }
 }
 
-function nullableText(value: string): string | null {
-  const trimmed = value.trim()
+function normalizeText(value: unknown): string {
+  if (value === null || value === undefined) return ''
+  return String(value).trim()
+}
+
+function nullableText(value: unknown): string | null {
+  const trimmed = normalizeText(value)
   return trimmed === '' ? null : trimmed
 }
 
-function nullableInteger(value: string): number | null {
-  const trimmed = value.trim()
+function nullableInteger(value: unknown): number | null {
+  const trimmed = normalizeText(value)
   if (!trimmed) return null
   const parsed = Number(trimmed)
   return Number.isInteger(parsed) ? parsed : null
@@ -168,7 +173,7 @@ export function validateClinicSettingsForm(form: ClinicSettingsForm): string | n
     return `El NIT no puede superar los ${MAX_NIT_LENGTH} caracteres.`
   }
 
-  const dv = form.dv.trim()
+  const dv = normalizeText(form.dv)
   if (dv !== '') {
     if (!/^\d+$/.test(dv) || Number(dv) < 0 || Number(dv) > 9) {
       return 'El dígito de verificación debe ser un número entero entre 0 y 9.'

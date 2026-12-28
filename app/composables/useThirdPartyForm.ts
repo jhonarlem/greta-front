@@ -373,8 +373,13 @@ export function useThirdPartyForm(options: UseThirdPartyFormOptions) {
         await api.post('/third-parties', payload)
         onSaved('Tercero creado con cuenta de acceso')
       } else {
-        payload.user_id = form.user_id === NO_USER_ID ? null : form.user_id
-        await api.post('/third-parties', payload)
+        const userId = form.user_id === NO_USER_ID ? null : form.user_id
+        payload.user_id = userId
+        const response = await api.post<{ data: ThirdParty }>('/third-parties', payload)
+        // Si el alta no deja vinculada la cuenta existente, se completa con el PATCH del tercero.
+        if (userId && response.data.user_id !== userId) {
+          await api.patch(`/third-parties/${response.data.id}`, { user_id: userId })
+        }
         onSaved('Tercero creado')
       }
       open.value = false

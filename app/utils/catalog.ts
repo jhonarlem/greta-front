@@ -43,7 +43,7 @@ export const speciesOptions: SelectOption<Species>[] = [
   { label: 'Conejo', value: 'conejo' },
   { label: 'Reptil', value: 'reptil' },
   { label: 'Hámster', value: 'hamster' },
-  { label: 'Cuy', value: 'cuy' },
+  { label: 'Cobaya', value: 'cobaya' },
   { label: 'Hurón', value: 'huron' },
   { label: 'Tortuga', value: 'tortuga' },
   { label: 'Pez', value: 'pez' },
@@ -217,7 +217,7 @@ export const speciesIcon: Record<Species, string> = {
   conejo: 'i-lucide-rabbit',
   reptil: 'i-lucide-turtle',
   hamster: 'i-lucide-rat',
-  cuy: 'i-lucide-rat',
+  cobaya: 'i-lucide-rat',
   huron: 'i-lucide-squirrel',
   tortuga: 'i-lucide-turtle',
   pez: 'i-lucide-fish',
@@ -250,7 +250,7 @@ export function appointmentStatusColor(value: AppointmentStatus | null | undefin
     case 'programada': return 'info'
     case 'en_atencion': return 'warning'
     case 'completada': return 'success'
-    case 'cancelada': return 'neutral'
+    case 'cancelada': return 'error'
     case 'no_asistio': return 'error'
     default: return 'neutral'
   }
@@ -269,11 +269,14 @@ export const electronicStatusLabel = (value: ElectronicStatus | null | undefined
 
 export function electronicStatusColor(value: ElectronicStatus | null | undefined): Color {
   switch (value) {
+    case 'no_aplica': return 'primary'
+    case 'no_enviada': return 'warning'
+    case 'pendiente': return 'warning'
+    case 'enviada': return 'info'
     case 'aceptada': return 'success'
     case 'rechazada': return 'error'
-    case 'pendiente':
-    case 'enviada': return 'warning'
-    default: return 'neutral'
+    case 'anulada': return 'secondary'
+    default: return 'primary'
   }
 }
 

@@ -91,7 +91,7 @@ function rowActions(pet: Pet): DropdownMenuItem[][] {
           :class="petSexIconClass[row.original.sex]"
         >
           <UIcon
-            :name="speciesIcon[row.original.species]"
+            :name="speciesIcon[row.original.species] ?? 'i-lucide-paw-print'"
             class="size-4.5"
           />
         </span>

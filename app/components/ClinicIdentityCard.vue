@@ -70,16 +70,13 @@ const registrationCode = defineModel<string>('registrationCode', { required: tru
       <UFormField
         label="Dígito de verificación"
         name="dv"
-        hint="Opcional, entre 0 y 9"
+        required
       >
         <UInput
           v-model="dv"
-          type="number"
-          min="0"
-          max="9"
-          step="1"
+          readonly
           :disabled="disabled"
-          class="w-full"
+          class="w-full text-left"
         />
       </UFormField>
 

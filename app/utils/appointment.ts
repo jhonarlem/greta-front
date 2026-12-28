@@ -1,5 +1,5 @@
-import type { AppointmentStatus } from '~/types/api'
-import { minutesToTimeAmPm } from '~/utils/format'
+import type { Appointment, AppointmentStatus } from '~/types/api'
+import { minutesToTimeAmPm, toDateInput, todayInput } from '~/utils/format'
 
 // Horario de atencion de la clinica: 8:00 a. m. a 6:00 p. m.
 export const CLINIC_START_HOUR = 8
@@ -102,6 +102,23 @@ export const appointmentStatusDotClasses: Record<AppointmentStatus, string> = {
 
 export function isTerminalAppointment(status: AppointmentStatus): boolean {
   return appointmentTransitions[status].length === 0
+}
+
+export function isAppointmentToday(
+  startAt: string | null | undefined,
+  today = todayInput()
+): boolean {
+  return Boolean(startAt) && toDateInput(startAt) === today
+}
+
+// Atender o marcar no asistio solo se permite el dia de la cita; cancelar sigue disponible.
+export function availableAppointmentTransitions(
+  appointment: Pick<Appointment, 'status' | 'start_at'>,
+  today = todayInput()
+): AppointmentStatus[] {
+  const transitions = appointmentTransitions[appointment.status] ?? []
+  if (isAppointmentToday(appointment.start_at, today)) return transitions
+  return transitions.filter(status => status === 'cancelada')
 }
 
 export function appointmentCalendarClasses(status: AppointmentStatus): string {
