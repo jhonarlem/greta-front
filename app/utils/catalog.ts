@@ -269,11 +269,14 @@ export const electronicStatusLabel = (value: ElectronicStatus | null | undefined
 
 export function electronicStatusColor(value: ElectronicStatus | null | undefined): Color {
   switch (value) {
+    case 'no_aplica': return 'primary'
+    case 'no_enviada': return 'warning'
+    case 'pendiente': return 'warning'
+    case 'enviada': return 'info'
     case 'aceptada': return 'success'
     case 'rechazada': return 'error'
-    case 'pendiente':
-    case 'enviada': return 'warning'
-    default: return 'neutral'
+    case 'anulada': return 'secondary'
+    default: return 'primary'
   }
 }
 

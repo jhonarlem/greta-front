@@ -101,7 +101,7 @@ const todayLabel = formatDateLong(new Date().toISOString())
             />
             <UButton
               v-if="auth.canManage"
-              to="/ventas?nueva=1"
+              to="/ventas/nueva"
               icon="i-lucide-receipt-text"
               label="Registrar venta"
               color="primary"
