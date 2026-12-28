@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <UCard :ui="{ body: 'p-5 sm:p-6' }">
+  <UCard>
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div class="flex min-w-0 items-start gap-4">
         <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning">

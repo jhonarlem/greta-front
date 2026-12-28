@@ -36,49 +36,72 @@ function clearFilters() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 border-b border-default p-4">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+  <FilterBar
+    :has-filters="hasFilters"
+    :columns="5"
+    @clear="clearFilters"
+  >
+    <UFormField
+      label="Buscar"
+      name="search"
+    >
       <UInput
         v-model="search"
         icon="i-lucide-search"
         aria-label="Buscar productos por nombre, código de barras o descripción"
-        class="w-full sm:max-w-xs"
+        class="w-full"
       />
-      <div class="flex flex-1 flex-wrap items-center gap-2 sm:justify-end">
-        <USelect
-          v-model="kind"
-          :items="productKindOptions"
-          placeholder="Tipo"
-          class="w-full sm:w-36"
-        />
-        <USelect
-          v-model="category"
-          :items="categoryOptions"
-          placeholder="Categoría"
-          class="w-full sm:w-44"
-        />
-        <USelect
-          v-model="active"
-          :items="activeOptions"
-          placeholder="Estado"
-          class="w-full sm:w-36"
+    </UFormField>
+
+    <UFormField
+      label="Tipo"
+      name="kind"
+    >
+      <USelect
+        v-model="kind"
+        :items="productKindOptions"
+        icon="i-lucide-package"
+        placeholder="Todos"
+        class="w-full"
+      />
+    </UFormField>
+
+    <UFormField
+      label="Categoría"
+      name="category"
+    >
+      <USelect
+        v-model="category"
+        :items="categoryOptions"
+        icon="i-lucide-tag"
+        placeholder="Todas"
+        class="w-full"
+      />
+    </UFormField>
+
+    <UFormField
+      label="Estado"
+      name="status"
+    >
+      <USelect
+        v-model="active"
+        :items="activeOptions"
+        icon="i-lucide-circle-check"
+        placeholder="Todos"
+        class="w-full"
+      />
+    </UFormField>
+
+    <UFormField
+      label="Inventario"
+      name="low_stock"
+    >
+      <div class="flex min-h-8 items-center">
+        <USwitch
+          v-model="lowStock"
+          label="Solo stock bajo"
         />
       </div>
-    </div>
-    <div class="flex flex-wrap items-center gap-3">
-      <USwitch
-        v-model="lowStock"
-        label="Solo stock bajo"
-      />
-      <UButton
-        v-if="hasFilters"
-        label="Limpiar filtros"
-        icon="i-lucide-filter-x"
-        color="neutral"
-        variant="ghost"
-        size="xs"
-        @click="clearFilters"
-      />
-    </div>
-  </div>
+    </UFormField>
+  </FilterBar>
 </template>

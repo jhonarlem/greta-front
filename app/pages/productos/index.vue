@@ -54,7 +54,7 @@ const {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Productos y servicios"
       description="Catálogo de inventario. Los precios incluyen IVA y se manejan en pesos colombianos."

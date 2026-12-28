@@ -160,7 +160,7 @@ const columns = [
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Veterinarios"
       description="Perfiles del equipo veterinario. Cada perfil se crea sobre un usuario con rol veterinario."
@@ -212,11 +212,11 @@ const columns = [
         </template>
 
         <template #professional_card-cell="{ row }">
-          <span class="text-sm text-muted">{{ row.original.professional_card }}</span>
+          <span class="text-sm text-toned">{{ row.original.professional_card }}</span>
         </template>
 
         <template #specialty-cell="{ row }">
-          <span class="text-sm text-muted">{{ row.original.specialty || '—' }}</span>
+          <span class="text-sm text-toned">{{ row.original.specialty || '—' }}</span>
         </template>
 
         <template #is_active-cell="{ row }">
@@ -244,7 +244,7 @@ const columns = [
             </UDropdownMenu>
             <span
               v-else
-              class="text-xs text-dimmed"
+              class="text-xs text-muted"
             >
               —
             </span>
@@ -273,7 +273,7 @@ const columns = [
         #footer
       >
         <div class="flex items-center justify-between gap-3">
-          <p class="text-sm text-muted">
+          <p class="text-sm text-toned">
             {{ data.total }} veterinarios
           </p>
           <UPagination

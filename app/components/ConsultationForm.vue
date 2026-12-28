@@ -36,7 +36,7 @@ const {
 </script>
 
 <template>
-  <UCard :ui="{ body: 'p-5 sm:p-6' }">
+  <UCard>
     <form
       class="space-y-5"
       @submit.prevent="save"

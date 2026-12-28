@@ -52,13 +52,13 @@ async function saveSpecialty() {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Mi perfil"
       description="Consulta los datos de tu cuenta y tu perfil profesional."
     />
 
-    <div class="grid gap-5 lg:grid-cols-3">
+    <div class="grid gap-6 lg:grid-cols-3">
       <UCard class="lg:col-span-2">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
           <UAvatar
@@ -91,7 +91,7 @@ async function saveSpecialty() {
 
         <dl class="mt-6 grid gap-4 border-t border-default pt-5 sm:grid-cols-2">
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-dimmed">
+            <dt class="text-xs font-medium uppercase tracking-wide text-toned">
               Miembro desde
             </dt>
             <dd class="mt-1 text-sm font-semibold text-highlighted">
@@ -99,7 +99,7 @@ async function saveSpecialty() {
             </dd>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-dimmed">
+            <dt class="text-xs font-medium uppercase tracking-wide text-toned">
               Última actualización
             </dt>
             <dd class="mt-1 text-sm font-semibold text-highlighted">
@@ -150,7 +150,7 @@ async function saveSpecialty() {
 
       <div class="grid gap-4 sm:grid-cols-3">
         <div>
-          <p class="text-xs font-medium uppercase tracking-wide text-dimmed">
+          <p class="text-xs font-medium uppercase tracking-wide text-toned">
             Tarjeta profesional
           </p>
           <p class="mt-1 text-sm font-semibold text-highlighted">
@@ -158,7 +158,7 @@ async function saveSpecialty() {
           </p>
         </div>
         <div class="sm:col-span-2">
-          <p class="text-xs font-medium uppercase tracking-wide text-dimmed">
+          <p class="text-xs font-medium uppercase tracking-wide text-toned">
             Especialidad
           </p>
           <div

@@ -3,7 +3,9 @@
 
 @theme {
   --font-sans: 'Schibsted Grotesk', sans-serif;
-  --font-serif: 'Schibsted Grotesk', serif;
+  --font-heading: 'Schibsted Grotesk', sans-serif;
+  /* Alias historico: el sistema usa una sola familia para texto y titulos. */
+  --font-serif: 'Schibsted Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   /* Rosado del icono de mascota hembra; el macho usa el color primario azul. */
   --color-pet-female: oklch(71.8% 0.202 349.761);
@@ -11,10 +13,13 @@
   --color-no-show: oklch(61% 0.23 293);
 }
 
-/* until v5 ships --ui-font-heading */
 @layer base {
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
   }
 
   button:not(:disabled),
@@ -24,6 +29,7 @@
 }
 
 :root {
+  /* Escala Nuxt UI: sm 8px, md 12px, lg 16px, xl 24px. */
   --ui-radius: 0.5rem;
 }
 

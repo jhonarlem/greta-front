@@ -45,7 +45,7 @@ function treatmentDetails(treatment: PetCardTreatment): string {
   <UCard :ui="{ body: 'p-0 sm:p-0' }">
     <div
       v-if="loading"
-      class="space-y-3 p-5"
+      class="space-y-3 p-4 sm:p-6"
     >
       <USkeleton
         v-for="i in 3"
@@ -56,7 +56,7 @@ function treatmentDetails(treatment: PetCardTreatment): string {
 
     <div
       v-else-if="error"
-      class="p-5"
+      class="p-4 sm:p-6"
     >
       <UAlert
         color="error"

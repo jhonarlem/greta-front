@@ -37,10 +37,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Consultas"
-      description="Registro clínico de cada atención. Las consultas son append-only y descuentan inventario."
+      description="Registro clínico de cada atención. Las consultas no se editan ni eliminan y descuentan inventario."
     >
       <UButton
         v-if="auth.canManage"

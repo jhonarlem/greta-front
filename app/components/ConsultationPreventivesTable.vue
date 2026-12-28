@@ -25,10 +25,6 @@ function preventiveDetails(treatment: ConsultationPreventiveTreatment): string {
   <UTable
     :data="treatments"
     :columns="columns"
-    :ui="{
-      td: 'text-toned',
-      separator: 'bg-(--ui-border)'
-    }"
   >
     <template #biological_name-cell="{ row }">
       <div>

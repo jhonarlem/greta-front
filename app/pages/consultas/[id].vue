@@ -16,7 +16,7 @@ useHead({
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <div class="flex items-center gap-2">
       <UButton
         to="/consultas"

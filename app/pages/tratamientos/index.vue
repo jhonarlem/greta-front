@@ -73,7 +73,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Tratamientos preventivos"
       description="Vacunas, desparasitaciones y alertas de próximas dosis de todos los pacientes."

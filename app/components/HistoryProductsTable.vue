@@ -18,10 +18,6 @@ const columns: TableColumn<ConsultationProduct>[] = [
   <UTable
     :data="products"
     :columns="columns"
-    :ui="{
-      td: 'text-toned',
-      separator: 'bg-(--ui-border)'
-    }"
   >
     <template #product_name-cell="{ row }">
       <div>

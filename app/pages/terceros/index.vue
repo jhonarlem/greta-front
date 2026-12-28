@@ -186,7 +186,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <PageHeader
       title="Terceros"
       description="Propietarios, proveedores y empleados con su información fiscal y de contacto."
@@ -279,7 +279,7 @@ onMounted(() => {
         </template>
 
         <template #municipality_label-cell="{ row }">
-          <span class="text-sm text-muted">{{ row.original.municipality_label }}</span>
+          <span class="text-sm text-toned">{{ row.original.municipality_label }}</span>
         </template>
 
         <template #is_active-cell="{ row }">
@@ -307,7 +307,7 @@ onMounted(() => {
             </UDropdownMenu>
             <span
               v-else
-              class="text-xs text-dimmed"
+              class="text-xs text-muted"
             >
               Protegido
             </span>
@@ -335,7 +335,7 @@ onMounted(() => {
         #footer
       >
         <div class="flex items-center justify-between gap-3">
-          <p class="text-sm text-muted">
+          <p class="text-sm text-toned">
             {{ data.total }} terceros
           </p>
           <UPagination

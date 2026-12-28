@@ -85,8 +85,8 @@ function handleSelect(event: HistoryEvent) {
           label="Limpiar filtros"
           icon="i-lucide-filter-x"
           color="neutral"
-          variant="ghost"
-          size="xs"
+          variant="subtle"
+          size="sm"
           @click="clearFilters"
         />
       </div>
@@ -94,7 +94,7 @@ function handleSelect(event: HistoryEvent) {
 
     <div
       v-if="loading"
-      class="space-y-3 p-5"
+      class="space-y-3 p-4 sm:p-6"
     >
       <USkeleton
         v-for="i in 4"
@@ -105,7 +105,7 @@ function handleSelect(event: HistoryEvent) {
 
     <div
       v-else-if="error"
-      class="p-5"
+      class="p-4 sm:p-6"
     >
       <UAlert
         color="error"
@@ -124,7 +124,7 @@ function handleSelect(event: HistoryEvent) {
 
     <div
       v-else
-      class="p-5"
+      class="p-4 sm:p-6"
     >
       <PetHistoryTimeline
         :events="events"

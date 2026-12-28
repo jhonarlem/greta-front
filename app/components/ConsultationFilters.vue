@@ -33,70 +33,61 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 border-b border-default p-4 lg:flex-row lg:items-end">
-    <div class="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <UFormField
-        label="Mascota"
-        name="pet_id"
-      >
-        <USelectMenu
-          v-model="petId"
-          v-model:search-term="petSearch"
-          :items="petOptions"
-          :loading="petsLoading"
-          value-key="value"
-          ignore-filter
-          clear
-          icon="i-lucide-paw-print"
-          placeholder="Todas las mascotas"
-          :search-input="{ placeholder: 'Buscar mascota...', icon: 'i-lucide-search' }"
-          class="w-full"
-        />
-      </UFormField>
+  <FilterBar
+    :has-filters="hasFilters"
+    @clear="clearFilters"
+  >
+    <UFormField
+      label="Mascota"
+      name="pet_id"
+    >
+      <USelectMenu
+        v-model="petId"
+        v-model:search-term="petSearch"
+        :items="petOptions"
+        :loading="petsLoading"
+        value-key="value"
+        ignore-filter
+        clear
+        icon="i-lucide-paw-print"
+        placeholder="Todas las mascotas"
+        :search-input="{ placeholder: 'Buscar mascota...', icon: 'i-lucide-search' }"
+        class="w-full"
+      />
+    </UFormField>
 
-      <UFormField
-        label="Veterinario"
-        name="veterinarian_id"
-      >
-        <USelect
-          v-model="veterinarianId"
-          :items="vetOptions"
-          :loading="vetsLoading"
-          icon="i-lucide-stethoscope"
-          placeholder="Todos los veterinarios"
-          class="w-full"
-        />
-      </UFormField>
+    <UFormField
+      label="Veterinario"
+      name="veterinarian_id"
+    >
+      <USelect
+        v-model="veterinarianId"
+        :items="vetOptions"
+        :loading="vetsLoading"
+        icon="i-lucide-stethoscope"
+        placeholder="Todos los veterinarios"
+        class="w-full"
+      />
+    </UFormField>
 
-      <UFormField
-        label="Desde"
-        name="from"
-      >
-        <IsoDatePicker
-          v-model="from"
-          :max-date="to || undefined"
-        />
-      </UFormField>
+    <UFormField
+      label="Desde"
+      name="from"
+    >
+      <IsoDatePicker
+        v-model="from"
+        :max-date="to || undefined"
+      />
+    </UFormField>
 
-      <UFormField
-        label="Hasta"
-        name="to"
-      >
-        <IsoDatePicker
-          v-model="to"
-          :min-date="from || undefined"
-        />
-      </UFormField>
-    </div>
-
-    <UButton
-      v-if="hasFilters"
-      label="Limpiar filtros"
-      icon="i-lucide-filter-x"
-      color="neutral"
-      variant="ghost"
-      size="sm"
-      @click="clearFilters"
-    />
-  </div>
+    <UFormField
+      label="Hasta"
+      name="to"
+    >
+      <IsoDatePicker
+        v-model="to"
+        :min-date="from || undefined"
+      />
+    </UFormField>
+  </FilterBar>
 </template>
