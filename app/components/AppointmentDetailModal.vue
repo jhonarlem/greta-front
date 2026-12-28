@@ -3,7 +3,7 @@ import type { Appointment, AppointmentStatus } from '~/types/api'
 import {
   appointmentActionMeta,
   appointmentDurationLabel,
-  appointmentTransitions
+  availableAppointmentTransitions
 } from '~/utils/appointment'
 
 const props = defineProps<{
@@ -32,7 +32,7 @@ const availableStatuses = computed<AppointmentStatus[]>(() => {
     return current.status === 'programada' ? ['cancelada'] : []
   }
   if (!canManageAppointments.value) return []
-  return appointmentTransitions[current.status]
+  return availableAppointmentTransitions(current)
 })
 
 const statusActions = computed(() => availableStatuses.value

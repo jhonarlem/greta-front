@@ -3,7 +3,7 @@ import type { LoginResponse, User } from '~/types/api'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = useCookie<string | null>('greta_token', {
-    maxAge: 60 * 60 * 24 * 7,
+    maxAge: 60 * 60 * 8,
     sameSite: 'lax',
     default: () => null
   })

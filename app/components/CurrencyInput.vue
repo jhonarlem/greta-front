@@ -39,7 +39,7 @@ watch(model, (value) => {
     :disabled="disabled"
     inputmode="decimal"
     class="w-full"
-    :ui="{ base: 'text-right font-mono tabular-nums' }"
+    :ui="{ base: 'text-left font-mono tabular-nums' }"
     @update:model-value="handleUpdate"
     @blur="handleBlur"
   >

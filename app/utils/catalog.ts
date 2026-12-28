@@ -250,7 +250,7 @@ export function appointmentStatusColor(value: AppointmentStatus | null | undefin
     case 'programada': return 'info'
     case 'en_atencion': return 'warning'
     case 'completada': return 'success'
-    case 'cancelada': return 'neutral'
+    case 'cancelada': return 'error'
     case 'no_asistio': return 'error'
     default: return 'neutral'
   }

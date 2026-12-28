@@ -120,8 +120,13 @@ export function validPrice(value: string, required: boolean, label: string): str
   return null
 }
 
-export function validStock(value: string, label: string): string | null {
-  const trimmed = value.trim()
+export function normalizeStock(value: unknown): string {
+  if (value === null || value === undefined) return ''
+  return String(value).trim()
+}
+
+export function validStock(value: unknown, label: string): string | null {
+  const trimmed = normalizeStock(value)
   if (!trimmed) return `${label} es obligatorio.`
   if (!DECIMAL_PATTERN.test(trimmed)) {
     return `${label} debe ser un número mayor o igual a 0 con máximo 2 decimales.`
@@ -207,8 +212,8 @@ export function buildProductStorePayload(form: ProductForm): ProductStore {
     tax_type: form.tax_type,
     tax_rate: form.tax_type === 'gravado' ? Number(form.tax_rate) : 0,
     track_stock: trackStock,
-    current_stock: trackStock ? form.current_stock.trim() : '0',
-    minimum_stock: trackStock ? form.minimum_stock.trim() : '0'
+    current_stock: trackStock ? normalizeStock(form.current_stock) : '0',
+    minimum_stock: trackStock ? normalizeStock(form.minimum_stock) : '0'
   }
 }
 
