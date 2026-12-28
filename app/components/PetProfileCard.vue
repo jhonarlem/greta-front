@@ -86,7 +86,7 @@ const auth = useAuthStore()
           />
           <UButton
             v-if="auth.canManage"
-            :to="`/consultas?nueva=1&pet_id=${pet.id}`"
+            :to="`/consultas/nueva?pet_id=${pet.id}`"
             icon="i-lucide-stethoscope"
             label="Nueva consulta"
             size="sm"
