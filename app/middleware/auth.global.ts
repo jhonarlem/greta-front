@@ -12,15 +12,31 @@ export default defineNuxtRouteMiddleware(async (to) => {
     return navigateTo({ path: '/login', query: { redirect: to.fullPath } })
   }
 
+  const clinic = useClinicSettings()
   if (!auth.user) {
-    try {
-      await auth.fetchMe()
-    } catch {
-      auth.reset()
-      return navigateTo({ path: '/login', query: { redirect: to.fullPath } })
+    if (import.meta.server) {
+      try {
+        await Promise.all([auth.fetchMe(), clinic.load()])
+      } catch {
+        auth.reset()
+        return navigateTo({ path: '/login', query: { redirect: to.fullPath } })
+      }
+    } else {
+      const clinicRequest = clinic.load()
+      try {
+        await auth.fetchMe()
+      } catch {
+        auth.reset()
+        return navigateTo({ path: '/login', query: { redirect: to.fullPath } })
+      }
+      void clinicRequest
     }
+    return
   }
 
-  const clinic = useClinicSettings()
-  await clinic.load()
+  if (import.meta.server) {
+    await clinic.load()
+  } else {
+    void clinic.load()
+  }
 })

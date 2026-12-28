@@ -12,7 +12,7 @@ const toast = useToast()
 
 const saleId = computed(() => String(route.params.id))
 
-const { sale, pending, errorMessage, refresh } = await useSaleDetail(saleId)
+const { sale, pending, errorMessage, refresh } = useSaleDetail(saleId)
 
 useHead({
   title: computed(() => sale.value ? `Venta ${sale.value.consecutive_number}` : 'Detalle de venta')

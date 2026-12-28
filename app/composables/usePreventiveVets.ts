@@ -1,4 +1,4 @@
-import type { Paginated, SelectOption, Veterinarian } from '~/types/api'
+import type { SelectOption, Veterinarian } from '~/types/api'
 
 interface UsePreventiveVetsOptions {
   activeOnly?: boolean
@@ -16,17 +16,8 @@ export function usePreventiveVets(options: UsePreventiveVetsOptions = {}) {
   const vetOptions = ref<SelectOption<string>[]>([])
   const vetsLoading = ref(false)
 
-  async function fetchAll<T>(path: string, query: Record<string, unknown> = {}): Promise<T[]> {
-    const items: T[] = []
-    let page = 1
-    let lastPage: number
-    do {
-      const response = await api.get<Paginated<T>>(path, { ...query, page })
-      items.push(...response.data)
-      lastPage = response.last_page
-      page++
-    } while (page <= lastPage)
-    return items
+  function fetchAll<T>(path: string, query: Record<string, unknown> = {}): Promise<T[]> {
+    return fetchAllPages<T>(api, path, query)
   }
 
   async function loadVets() {

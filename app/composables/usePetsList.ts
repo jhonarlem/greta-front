@@ -1,6 +1,6 @@
 import type { Paginated, Pet, PetStatus, Species } from '~/types/api'
 
-export async function usePetsList() {
+export function usePetsList() {
   const api = useApi()
   const page = ref(1)
   const searchInput = ref('')
@@ -14,7 +14,7 @@ export async function usePetsList() {
 
   const hasFilters = computed(() => Boolean(search.value || speciesFilter.value || statusFilter.value))
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useLazyAsyncData(
     'pets-list',
     () => {
       const query: Record<string, unknown> = { page: page.value }

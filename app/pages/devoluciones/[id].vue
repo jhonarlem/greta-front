@@ -8,7 +8,7 @@ definePageMeta({
 const route = useRoute()
 const returnId = computed(() => String(route.params.id))
 
-const { saleReturn, pending, errorMessage } = await useSaleReturnDetail(returnId)
+const { saleReturn, pending, errorMessage } = useSaleReturnDetail(returnId)
 
 useHead({
   title: computed(() => saleReturn.value

@@ -1,7 +1,7 @@
 import type { ComputedRef } from 'vue'
 import type { HistoryEvent, Pet, PetCard, PetHistory } from '~/types/api'
 
-export async function usePetDetail(petId: ComputedRef<string>) {
+export function usePetDetail(petId: ComputedRef<string>) {
   const api = useApi()
   const apiError = useApiError()
   const toast = useToast()
@@ -16,17 +16,32 @@ export async function usePetDetail(petId: ComputedRef<string>) {
     historyPage.value = 1
   }, { flush: 'sync' })
 
-  const petRequest = useAsyncData(
+  const {
+    data: petData,
+    pending: petPending,
+    error: petError,
+    refresh: refreshPet
+  } = useLazyAsyncData(
     () => `pet-show-${petId.value}`,
     () => api.get<{ data: Pet }>(`/pets/${petId.value}`)
   )
 
-  const cardRequest = useAsyncData(
+  const {
+    data: cardData,
+    pending: cardPending,
+    error: cardError,
+    refresh: refreshCard
+  } = useLazyAsyncData(
     () => `pet-card-${petId.value}`,
     () => api.get<{ data: PetCard }>(`/pets/${petId.value}/card`)
   )
 
-  const historyRequest = useAsyncData(
+  const {
+    data: historyData,
+    pending: historyPending,
+    error: historyError,
+    refresh: refreshHistory
+  } = useLazyAsyncData(
     () => `pet-history-${petId.value}`,
     () => {
       const query: Record<string, unknown> = { page: historyPage.value }
@@ -37,12 +52,6 @@ export async function usePetDetail(petId: ComputedRef<string>) {
     },
     { watch: [historyPage, historyType, historyFrom, historyTo] }
   )
-
-  const [
-    { data: petData, pending: petPending, error: petError, refresh: refreshPet },
-    { data: cardData, pending: cardPending, error: cardError, refresh: refreshCard },
-    { data: historyData, pending: historyPending, error: historyError, refresh: refreshHistory }
-  ] = await Promise.all([petRequest, cardRequest, historyRequest])
 
   const pet = computed(() => petData.value?.data ?? null)
   const treatments = computed(() => cardData.value?.data.treatments ?? [])

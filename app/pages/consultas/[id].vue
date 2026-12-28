@@ -8,7 +8,7 @@ definePageMeta({
 const route = useRoute()
 const consultationId = computed(() => String(route.params.id))
 
-const { consultation, pet, pending, errorMessage } = await useConsultationDetail(consultationId)
+const { consultation, pet, pending, errorMessage } = useConsultationDetail(consultationId)
 
 useHead({
   title: computed(() => consultation.value ? `Consulta de ${consultation.value.pet_name}` : 'Detalle de consulta')

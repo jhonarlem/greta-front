@@ -1,11 +1,11 @@
 import type { ComputedRef } from 'vue'
 import type { Sale } from '~/types/api'
 
-export async function useSaleDetail(saleId: ComputedRef<string>) {
+export function useSaleDetail(saleId: ComputedRef<string>) {
   const api = useApi()
   const apiError = useApiError()
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useLazyAsyncData(
     () => `sale-${saleId.value}`,
     () => api.get<{ data: Sale }>(`/sales/${saleId.value}`)
   )

@@ -19,7 +19,7 @@ const {
   pending,
   errorMessage,
   clearFilters
-} = await useSalesList()
+} = useSalesList()
 
 function openCreate() {
   if (!auth.canManage) return
