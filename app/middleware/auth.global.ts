@@ -2,10 +2,16 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const auth = useAuthStore()
 
   if (to.path === '/login') {
-    if (auth.isAuthenticated) {
-      return navigateTo('/')
+    if (!auth.isAuthenticated) return
+    if (!auth.user) {
+      try {
+        await auth.fetchMe()
+      } catch {
+        auth.reset()
+        return
+      }
     }
-    return
+    return navigateTo('/')
   }
 
   if (!auth.isAuthenticated) {
