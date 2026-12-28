@@ -1,6 +1,7 @@
 import type { Product, ProductKind, ProductUpdate } from '~/types/api'
 import { formatCurrencyInput, parseCurrencyInput } from '~/utils/format'
 import {
+  normalizeStock,
   sameDecimal,
   sameMoney,
   validPrice,
@@ -51,13 +52,13 @@ export function buildProductPricesUpdate(form: ProductPricesForm, product: Produ
   return payload
 }
 
-export function validateProductStockForm(value: string): string | null {
+export function validateProductStockForm(value: unknown): string | null {
   return validStock(value, 'El stock actual')
 }
 
-export function buildProductStockUpdate(value: string, product: Product): ProductUpdate {
+export function buildProductStockUpdate(value: unknown, product: Product): ProductUpdate {
   const payload: ProductUpdate = {}
-  const currentStock = value.trim()
+  const currentStock = normalizeStock(value)
   if (!sameDecimal(currentStock, product.current_stock)) {
     payload.current_stock = currentStock
   }

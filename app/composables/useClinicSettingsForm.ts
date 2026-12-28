@@ -6,6 +6,7 @@ import {
   emptyClinicSettingsForm,
   validateClinicSettingsForm
 } from '~/utils/clinic-settings'
+import { calculateCheckDigit } from '~/utils/dian'
 
 interface UseClinicSettingsFormOptions {
   canEdit: Ref<boolean>
@@ -23,9 +24,15 @@ export function useClinicSettingsForm(options: UseClinicSettingsFormOptions) {
   const saving = ref(false)
   const formError = ref('')
 
+  function syncCheckDigit() {
+    const dv = calculateCheckDigit(form.nit)
+    form.dv = dv === null ? '' : String(dv)
+  }
+
   function fillForm(settings: ClinicSettings) {
     original.value = settings
     Object.assign(form, clinicSettingsToForm(settings))
+    syncCheckDigit()
   }
 
   if (clinic.settings.value) fillForm(clinic.settings.value)
@@ -33,6 +40,8 @@ export function useClinicSettingsForm(options: UseClinicSettingsFormOptions) {
   watch(() => clinic.settings.value, (settings) => {
     if (settings) fillForm(settings)
   })
+
+  watch(() => form.nit, syncCheckDigit)
 
   async function save() {
     formError.value = ''

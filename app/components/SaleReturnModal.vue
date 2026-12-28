@@ -75,7 +75,7 @@ const {
               min="0"
               :max="item.returnable_quantity"
               class="w-28"
-              :ui="{ base: 'text-right font-mono tabular-nums' }"
+              :ui="{ base: 'text-left font-mono tabular-nums' }"
               :disabled="Number(item.returnable_quantity) <= 0"
               :aria-label="`Cantidad a devolver de ${item.description}`"
               @update:model-value="value => setQuantity(item.id, value)"

@@ -93,7 +93,7 @@ pnpm typecheck    # chequeo de tipos
 
 - Los montos se manejan en pesos colombianos y el backend ya entrega los valores finales con IVA incluido.
 - Las fechas se muestran en hora de Bogotá sin depender del ICU del navegador, para evitar diferencias entre SSR y cliente.
-- El token se guarda en la cookie `greta_token` con expiración de siete días.
+- El token se guarda en la cookie `greta_token` con expiración de ocho horas.
 - Los consecutivos internos son fijos: `POS-0001`, `FE-0001` y `NC-0001`; la numeración electrónica se gestiona en Factus.
 - La opción de factura electrónica en ventas solo se habilita si la clínica tiene `is_electronic_invoicing_enabled` activo en `GET /settings`.
 - La discriminación de IVA en ventas la define `is_vat_responsible` en la configuración de la clínica.

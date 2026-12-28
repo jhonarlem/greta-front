@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-defineProps<{
+const props = defineProps<{
   error: NuxtError
 }>()
+
+useHead({
+  title: computed(() =>
+    props.error.statusCode === 404
+      ? 'Página no encontrada · Greta'
+      : `Error ${props.error.statusCode || 500} · Greta`
+  )
+})
 
 function goHome() {
   clearError({ redirect: '/' })

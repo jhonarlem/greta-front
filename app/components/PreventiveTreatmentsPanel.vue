@@ -11,6 +11,7 @@ defineProps<{
 
 const emit = defineEmits<{
   create: []
+  view: [treatment: PreventiveTreatment]
 }>()
 
 const petId = defineModel<string | undefined>('petId')
@@ -47,6 +48,7 @@ const page = defineModel<number>('page', { required: true })
         :has-filters="hasFilters"
         :can-manage="canManage"
         @create="emit('create')"
+        @view="treatment => emit('view', treatment)"
       />
 
       <template

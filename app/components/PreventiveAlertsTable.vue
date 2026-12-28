@@ -15,12 +15,21 @@ defineProps<{
   loading: boolean
 }>()
 
+const emit = defineEmits<{
+  view: [alert: PreventiveAlert]
+}>()
+
 const columns: TableColumn<PreventiveAlert>[] = [
   { accessorKey: 'pet_name', header: 'Mascota' },
   { accessorKey: 'biological_name', header: 'Biológico' },
   { accessorKey: 'type', header: 'Tipo' },
   { accessorKey: 'next_dose_date', header: 'Próxima dosis' },
-  { accessorKey: 'status', header: 'Estado' }
+  { accessorKey: 'status', header: 'Estado' },
+  {
+    id: 'actions',
+    header: 'Acciones',
+    meta: { class: { th: 'text-right', td: 'text-right' } }
+  }
 ]
 </script>
 
@@ -87,6 +96,19 @@ const columns: TableColumn<PreventiveAlert>[] = [
         :color="preventiveStatusColor(row.original.status)"
         variant="subtle"
       />
+    </template>
+
+    <template #actions-cell="{ row }">
+      <div class="flex justify-end">
+        <UButton
+          icon="i-lucide-eye"
+          color="primary"
+          variant="ghost"
+          size="xs"
+          :aria-label="`Ver tratamiento de ${row.original.pet_name}`"
+          @click="emit('view', row.original)"
+        />
+      </div>
     </template>
 
     <template #empty>

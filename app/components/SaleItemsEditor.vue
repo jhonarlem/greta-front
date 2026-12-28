@@ -53,7 +53,7 @@ function removeLine(index: number) {
           min="0.01"
           step="0.01"
           class="w-full"
-          :ui="{ base: 'text-right font-mono tabular-nums' }"
+          :ui="{ base: 'text-left font-mono tabular-nums' }"
           @update:model-value="value => line.quantity = normalizeSaleNumber(value)"
         />
       </UFormField>

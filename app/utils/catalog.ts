@@ -43,7 +43,7 @@ export const speciesOptions: SelectOption<Species>[] = [
   { label: 'Conejo', value: 'conejo' },
   { label: 'Reptil', value: 'reptil' },
   { label: 'Hámster', value: 'hamster' },
-  { label: 'Cuy', value: 'cuy' },
+  { label: 'Cobaya', value: 'cobaya' },
   { label: 'Hurón', value: 'huron' },
   { label: 'Tortuga', value: 'tortuga' },
   { label: 'Pez', value: 'pez' },
@@ -217,7 +217,7 @@ export const speciesIcon: Record<Species, string> = {
   conejo: 'i-lucide-rabbit',
   reptil: 'i-lucide-turtle',
   hamster: 'i-lucide-rat',
-  cuy: 'i-lucide-rat',
+  cobaya: 'i-lucide-rat',
   huron: 'i-lucide-squirrel',
   tortuga: 'i-lucide-turtle',
   pez: 'i-lucide-fish',
@@ -250,7 +250,7 @@ export function appointmentStatusColor(value: AppointmentStatus | null | undefin
     case 'programada': return 'info'
     case 'en_atencion': return 'warning'
     case 'completada': return 'success'
-    case 'cancelada': return 'neutral'
+    case 'cancelada': return 'error'
     case 'no_asistio': return 'error'
     default: return 'neutral'
   }

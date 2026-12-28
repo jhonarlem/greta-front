@@ -1,5 +1,9 @@
 import type { Appointment, AppointmentStatus } from '~/types/api'
-import { appointmentActionMeta, appointmentTransitions, isTerminalAppointment } from '~/utils/appointment'
+import {
+  appointmentActionMeta,
+  availableAppointmentTransitions,
+  isTerminalAppointment
+} from '~/utils/appointment'
 
 interface UseAppointmentActionsOptions {
   onChanged: () => Promise<void>
@@ -57,7 +61,7 @@ export function useAppointmentActions(options: UseAppointmentActionsOptions) {
 
   function requestStatusChange(appointment: Appointment, status: AppointmentStatus) {
     if (isTerminalAppointment(appointment.status)) return
-    if (!appointmentTransitions[appointment.status].includes(status)) return
+    if (!availableAppointmentTransitions(appointment).includes(status)) return
 
     const meta = appointmentActionMeta[status]
     if (meta?.destructive) {

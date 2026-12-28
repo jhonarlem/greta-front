@@ -46,7 +46,7 @@ const auth = useAuthStore()
             :class="petSexIconClass[pet.sex]"
           >
             <UIcon
-              :name="speciesIcon[pet.species]"
+              :name="speciesIcon[pet.species] ?? 'i-lucide-paw-print'"
               class="size-7"
             />
           </span>
