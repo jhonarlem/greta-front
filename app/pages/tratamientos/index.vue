@@ -42,11 +42,18 @@ const [
 
 const formOpen = ref(false)
 const presetPetId = ref<string | undefined>()
+const detailOpen = ref(false)
+const detailTreatmentId = ref<string | null>(null)
 
 function openCreate(petId?: string) {
   if (!auth.canManage) return
   presetPetId.value = petId
   formOpen.value = true
+}
+
+function openDetail(id: string) {
+  detailTreatmentId.value = id
+  detailOpen.value = true
 }
 
 async function handleSaved() {
@@ -101,6 +108,7 @@ onMounted(() => {
       :data="alertsData"
       :loading="alertsPending"
       :error-message="alertsErrorMessage"
+      @view="alert => openDetail(alert.id)"
     />
 
     <PreventiveTreatmentsPanel
@@ -117,6 +125,7 @@ onMounted(() => {
       :can-manage="auth.canManage"
       :has-filters="treatmentsHasFilters"
       @create="openCreate()"
+      @view="treatment => openDetail(treatment.id)"
     />
 
     <PreventiveTreatmentFormModal
@@ -124,6 +133,12 @@ onMounted(() => {
       v-model:open="formOpen"
       :preset-pet-id="presetPetId"
       @saved="handleSaved"
+    />
+
+    <PreventiveTreatmentDetailModal
+      v-if="detailOpen"
+      v-model:open="detailOpen"
+      :treatment-id="detailTreatmentId"
     />
   </div>
 </template>

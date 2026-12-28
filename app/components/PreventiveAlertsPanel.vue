@@ -7,6 +7,10 @@ defineProps<{
   errorMessage: string
 }>()
 
+const emit = defineEmits<{
+  view: [alert: PreventiveAlert]
+}>()
+
 const days = defineModel<number>('days', { required: true })
 const page = defineModel<number>('page', { required: true })
 
@@ -56,6 +60,7 @@ const dayOptions: SelectOption<number>[] = [
       <PreventiveAlertsTable
         :alerts="data?.data ?? []"
         :loading="loading"
+        @view="alert => emit('view', alert)"
       />
 
       <template

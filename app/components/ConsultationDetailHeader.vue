@@ -8,7 +8,7 @@ const props = defineProps<{
   pet: Pet | null
 }>()
 
-const petIcon = computed(() => props.pet ? speciesIcon[props.pet.species] : 'i-lucide-paw-print')
+const petIcon = computed(() => props.pet ? (speciesIcon[props.pet.species] ?? 'i-lucide-paw-print') : 'i-lucide-paw-print')
 const petIconClass = computed(() => props.pet ? petSexIconClass[props.pet.sex] : 'bg-primary/10 text-primary')
 </script>
 

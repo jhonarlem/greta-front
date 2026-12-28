@@ -1,6 +1,6 @@
 export type Role = 'admin' | 'veterinario' | 'propietario'
 export type DocumentType = 'CC' | 'CE' | 'TI' | 'PPT' | 'NIT'
-export type Species = 'perro' | 'gato' | 'ave' | 'conejo' | 'reptil' | 'hamster' | 'cuy' | 'huron' | 'tortuga' | 'pez' | 'cerdo' | 'caballo' | 'oveja' | 'cabra' | 'erizo' | 'otro'
+export type Species = 'perro' | 'gato' | 'ave' | 'conejo' | 'reptil' | 'hamster' | 'cobaya' | 'huron' | 'tortuga' | 'pez' | 'cerdo' | 'caballo' | 'oveja' | 'cabra' | 'erizo' | 'otro'
 export type Sex = 'macho' | 'hembra'
 export type PetStatus = 'activa' | 'inactiva' | 'fallecida'
 export type AppointmentStatus = 'programada' | 'en_atencion' | 'completada' | 'cancelada' | 'no_asistio'

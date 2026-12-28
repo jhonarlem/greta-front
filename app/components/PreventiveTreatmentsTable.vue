@@ -13,6 +13,7 @@ defineProps<{
 
 const emit = defineEmits<{
   create: []
+  view: [treatment: PreventiveTreatment]
 }>()
 
 const columns: TableColumn<PreventiveTreatment>[] = [
@@ -22,7 +23,12 @@ const columns: TableColumn<PreventiveTreatment>[] = [
   { id: 'lot', header: 'Lote' },
   { accessorKey: 'application_date', header: 'Aplicación' },
   { accessorKey: 'next_dose_date', header: 'Próxima dosis' },
-  { accessorKey: 'veterinarian_name', header: 'Veterinario' }
+  { accessorKey: 'veterinarian_name', header: 'Veterinario' },
+  {
+    id: 'actions',
+    header: 'Acciones',
+    meta: { class: { th: 'text-right', td: 'text-right' } }
+  }
 ]
 
 function treatmentDetails(treatment: PreventiveTreatment): string {
@@ -112,6 +118,19 @@ function treatmentDetails(treatment: PreventiveTreatment): string {
 
     <template #veterinarian_name-cell="{ row }">
       <span class="text-sm text-toned">{{ row.original.veterinarian_name }}</span>
+    </template>
+
+    <template #actions-cell="{ row }">
+      <div class="flex justify-end">
+        <UButton
+          icon="i-lucide-eye"
+          color="primary"
+          variant="ghost"
+          size="xs"
+          :aria-label="`Ver tratamiento de ${row.original.pet_name}`"
+          @click="emit('view', row.original)"
+        />
+      </div>
     </template>
 
     <template #empty>
