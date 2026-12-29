@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui'
-import type { Paginated, User } from '~/types/api'
+import type { User } from '~/types/api'
+import { useUsersList } from '~/composables/useUsersList'
 
 definePageMeta({
   title: 'Usuarios'
@@ -28,13 +29,17 @@ function notifyError(title: string, err: unknown) {
   })
 }
 
-const page = ref(1)
-
-const { data, pending, error, refresh } = useLazyAsyncData(
-  'users-list',
-  () => api.get<Paginated<User>>('/users', { page: page.value }),
-  { watch: [page] }
-)
+const {
+  page,
+  searchInput,
+  roleFilter,
+  activeFilter,
+  hasFilters,
+  data,
+  pending,
+  error,
+  refresh
+} = useUsersList()
 
 const formOpen = ref(false)
 const editing = ref<User | null>(null)
@@ -172,6 +177,12 @@ const columns = [
     />
 
     <UCard :ui="{ body: 'p-0 sm:p-0' }">
+      <UserFilters
+        v-model:search="searchInput"
+        v-model:role="roleFilter"
+        v-model:active="activeFilter"
+      />
+
       <UTable
         :data="data?.data ?? []"
         :columns="columns"
@@ -213,7 +224,7 @@ const columns = [
         </template>
 
         <template #created_at-cell="{ row }">
-          <span class="text-sm text-muted">{{ formatDate(row.original.created_at) }}</span>
+          <span class="text-sm text-toned">{{ formatDate(row.original.created_at) }}</span>
         </template>
 
         <template #actions-cell="{ row }">
@@ -237,9 +248,12 @@ const columns = [
           <EmptyState
             icon="i-lucide-user-cog"
             title="No hay usuarios"
-            description="Crea la primera cuenta de acceso al sistema."
+            :description="hasFilters
+              ? 'No encontramos usuarios con esos filtros.'
+              : 'Crea la primera cuenta de acceso al sistema.'"
           >
             <UButton
+              v-if="!hasFilters"
               label="Nuevo usuario"
               icon="i-lucide-plus"
               color="primary"
